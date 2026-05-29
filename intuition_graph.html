@@ -402,6 +402,8 @@ const EDGES = [...edgeSet].map(k => {
 
 const N = PASSAGES.length;
 const pinnedIdx = idToIdx[57]; // pinned during settling, released after
+const SPHERE_R = 26;   // target sphere radius
+const SHELL_K  = 0.014; // shell spring constant
 
 // ── SCENE ───────────────────────────────────────────────────────────────────
 const renderer = new THREE.WebGLRenderer({antialias:true});
@@ -448,7 +450,7 @@ const positions = PASSAGES.map((p) => {
   if (p.id === 57) return new THREE.Vector3(0,0,0);
   const th = Math.random()*Math.PI*2;
   const ph = Math.acos(2*Math.random()-1);
-  const r  = 14 + Math.random()*8;
+  const r  = SPHERE_R * (0.85 + Math.random()*0.3);
   return new THREE.Vector3(r*Math.sin(ph)*Math.cos(th), r*Math.sin(ph)*Math.sin(th), r*Math.cos(ph));
 });
 const velocities = PASSAGES.map(() => new THREE.Vector3());
@@ -490,12 +492,23 @@ function simStep(steps) {
       if (iA!==draggedNodeIdx&&(alive||iA!==pinnedIdx)){velocities[iA].x+=nx*f;velocities[iA].y+=ny*f;velocities[iA].z+=nz*f;}
       if (iB!==draggedNodeIdx&&(alive||iB!==pinnedIdx)){velocities[iB].x-=nx*f;velocities[iB].y-=ny*f;velocities[iB].z-=nz*f;}
     }
-    // gravity — node57 gets 6× pull in alive mode so it stays near centre
+    // central node: gravity toward origin
+    // all other nodes: shell force toward sphere surface at SPHERE_R
     for (let i=0;i<N;i++) {
       if (i===draggedNodeIdx||i===selectedIdx) continue;
       if (!alive && i===pinnedIdx) continue;
-      const g = (alive && i===pinnedIdx) ? GRAV*6 : GRAV;
-      velocities[i].x-=positions[i].x*g; velocities[i].y-=positions[i].y*g; velocities[i].z-=positions[i].z*g;
+      if (i===pinnedIdx) {
+        const g = alive ? GRAV*6 : GRAV;
+        velocities[i].x-=positions[i].x*g; velocities[i].y-=positions[i].y*g; velocities[i].z-=positions[i].z*g;
+      } else {
+        const len=Math.sqrt(positions[i].x*positions[i].x+positions[i].y*positions[i].y+positions[i].z*positions[i].z);
+        if (len>0.001){
+          const f=(len-SPHERE_R)*SHELL_K;
+          velocities[i].x-=(positions[i].x/len)*f;
+          velocities[i].y-=(positions[i].y/len)*f;
+          velocities[i].z-=(positions[i].z/len)*f;
+        }
+      }
     }
     // organic life drift — after settle, node57 drifts gently too
     if (alive) {
