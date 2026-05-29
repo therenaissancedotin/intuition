@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#f4edd8}
+html,body{width:100%;height:100%;overflow:hidden;background:#120d06}
 canvas{display:block;position:fixed;top:0;left:0}
 #wordmark{
   position:fixed;top:2.5rem;left:50%;transform:translateX(-50%);
   text-align:center;z-index:20;pointer-events:none
 }
-.wm-t{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;font-weight:300;color:#4a3418;letter-spacing:0.01em}
-.wm-s{font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:300;letter-spacing:0.32em;text-transform:uppercase;color:#6a5030;margin-top:0.3rem}
+.wm-t{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;font-weight:300;color:#c8a868;letter-spacing:0.01em}
+.wm-s{font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:300;letter-spacing:0.32em;text-transform:uppercase;color:#7a5e30;margin-top:0.3rem}
 #tmenu{
   position:fixed;left:2.5rem;top:50%;transform:translateY(-50%);
   z-index:20;display:flex;flex-direction:column;gap:1.75rem
@@ -24,7 +24,7 @@ canvas{display:block;position:fixed;top:0;left:0}
 .tb{
   font-family:'Geist Mono',monospace;font-size:8.5px;font-weight:400;
   letter-spacing:0.24em;text-transform:uppercase;
-  color:#6a4c28;cursor:pointer;background:none;border:none;padding:0;
+  color:#907848;cursor:pointer;background:none;border:none;padding:0;
   text-align:left;transition:color 0.25s;
   display:flex;align-items:center;gap:0.55rem
 }
@@ -34,24 +34,24 @@ canvas{display:block;position:fixed;top:0;left:0}
   background:transparent;flex-shrink:0;
   transition:background 0.25s
 }
-.tb:hover{color:#3a1e08}
-.tb.active{color:#6a4c28}
-.tb.active::before{background:#b86820}
+.tb:hover{color:#e8c870}
+.tb.active{color:#907848}
+.tb.active::before{background:#d49228}
 #swrap{position:fixed;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:20}
 #sinput{
   font-family:'Geist Mono',monospace;font-size:11px;font-weight:400;
-  letter-spacing:0.15em;color:#2a1000;background:transparent;
-  border:none;border-bottom:1px solid #8a6840;
+  letter-spacing:0.15em;color:#dcc070;background:transparent;
+  border:none;border-bottom:1px solid #4a3218;
   padding:0.4rem 0;width:140px;text-align:center;outline:none;
   transition:border-color 0.2s
 }
-#sinput::placeholder{color:#7a5830}
-#sinput:focus{border-color:#3a1e08}
+#sinput::placeholder{color:#4a3010}
+#sinput:focus{border-color:#e8c870}
 /* ── LEFT PANEL ── */
 #leftPanel{
   position:fixed;top:0;left:0;
   width:clamp(280px,28vw,380px);height:100%;
-  background:#f4edd8;border-right:0.5px solid #d8c8a0;
+  background:#120d06;border-right:0.5px solid #2a1c08;
   transform:translateX(-100%);
   transition:transform 0.48s cubic-bezier(0.16,1,0.3,1);
   z-index:25;overflow-y:auto;
@@ -63,44 +63,44 @@ canvas{display:block;position:fixed;top:0;left:0}
   position:absolute;top:1.75rem;right:1.5rem;
   font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;
   letter-spacing:0.25em;text-transform:uppercase;
-  color:#9a7050;cursor:pointer;background:none;border:none;padding:0;
+  color:#5a4020;cursor:pointer;background:none;border:none;padding:0;
   transition:color 0.2s
 }
-#lpclose:hover{color:#2a1000}
+#lpclose:hover{color:#dcc070}
 .lp-terr{
   font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;font-style:italic;
-  color:#2a1000;line-height:1.1;margin-bottom:2.5rem;
-  border-bottom:0.5px solid #d0b890;padding-bottom:1.25rem
+  color:#c8a868;line-height:1.1;margin-bottom:2.5rem;
+  border-bottom:0.5px solid #2a1c08;padding-bottom:1.25rem
 }
 .lp-item{
   display:flex;align-items:flex-start;gap:0.85rem;
   width:100%;background:none;border:none;
-  border-bottom:0.5px solid #e8d8b8;
+  border-bottom:0.5px solid #1e1508;
   padding:0.85rem 0;cursor:pointer;text-align:left;
   transition:background 0.15s
 }
-.lp-item:hover{background:rgba(180,130,60,0.06)}
-.lp-item:first-of-type{border-top:0.5px solid #e8d8b8}
+.lp-item:hover{background:rgba(200,160,70,0.07)}
+.lp-item:first-of-type{border-top:0.5px solid #1e1508}
 .lp-num{
   font-family:'Geist Mono',monospace;font-size:9px;font-weight:400;
-  letter-spacing:0.08em;color:#9a7050;
+  letter-spacing:0.08em;color:#6a4e24;
   min-width:22px;padding-top:2px;flex-shrink:0
 }
 .lp-info{display:flex;flex-direction:column;gap:0.2rem}
 .lp-author{
   font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:300;
-  letter-spacing:0.14em;text-transform:uppercase;color:#9a7050
+  letter-spacing:0.14em;text-transform:uppercase;color:#6a4e24
 }
 .lp-snip{
   font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:300;font-style:italic;
-  color:#3a2010;line-height:1.45
+  color:#c09050;line-height:1.45
 }
 #sinput.err{border-color:#888;animation:shake 0.3s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}33%{transform:translateX(-4px)}66%{transform:translateX(4px)}}
 #panel{
   position:fixed;top:0;right:0;
   width:clamp(340px, 40vw, 680px);height:100%;
-  background:#f4edd8;border-left:0.5px solid #d8c8a0;
+  background:#120d06;border-left:0.5px solid #2a1c08;
   transform:translateX(100%);
   transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);
   z-index:30;overflow-y:auto;
@@ -111,102 +111,255 @@ canvas{display:block;position:fixed;top:0;left:0}
   position:absolute;top:1.75rem;right:2rem;
   font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;
   letter-spacing:0.25em;text-transform:uppercase;
-  color:#b09070;cursor:pointer;background:none;border:none;padding:0;
+  color:#5a4020;cursor:pointer;background:none;border:none;padding:0;
   transition:color 0.2s
 }
-#pclose:hover{color:#2a1000}
-.p-rule{width:100%;height:1px;background:#6a4018;margin-bottom:1.75rem}
-.p-num{font-family:'Geist Mono',monospace;font-size:13px;font-weight:400;letter-spacing:0.1em;color:#2a1000;margin-bottom:0.35rem}
-.p-author{font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:#9a7050;margin-bottom:0.35rem;line-height:1.8}
-.p-terr{display:inline-block;font-family:'Geist Mono',monospace;font-size:7px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;padding:2px 8px;border:0.5px solid #d0b090;color:#9a7050;margin-bottom:2rem}
+#pclose:hover{color:#dcc070}
+.p-rule{width:100%;height:1px;background:#7a5220;margin-bottom:1.75rem}
+.p-num{font-family:'Geist Mono',monospace;font-size:13px;font-weight:400;letter-spacing:0.1em;color:#dcc070;margin-bottom:0.35rem}
+.p-author{font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:#6a4e24;margin-bottom:0.35rem;line-height:1.8}
+.p-terr{display:inline-block;font-family:'Geist Mono',monospace;font-size:7px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;padding:2px 8px;border:0.5px solid #3a2810;color:#6a4e24;margin-bottom:2rem}
 .p-quote{
   font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;font-style:italic;
-  line-height:1.75;color:#3a2010;
-  padding:1.5rem 1.5rem;border-left:1px solid #c4a060;background:#ede0c0;
+  line-height:1.75;color:#e8d080;
+  padding:1.5rem 1.5rem;border-left:1px solid #7a5220;background:#1c1206;
   margin-bottom:1.75rem
 }
-.p-notes{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;line-height:1.9;color:#4a3020;margin-bottom:1.75rem}
+.p-notes{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;line-height:1.9;color:#b89050;margin-bottom:1.75rem}
 .p-q{
   font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;font-style:italic;
-  line-height:1.55;color:#2a1000;
+  line-height:1.55;color:#dcc070;
   padding:0.75rem 0 0.75rem 1.25rem;
-  border-left:1.5px solid #6a4018;
+  border-left:1.5px solid #7a5220;
   margin-bottom:2rem
 }
-.p-cl{font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:#b09070;margin-bottom:0.75rem}
+.p-cl{font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:#5a4020;margin-bottom:0.75rem}
 .p-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
 .ctag{
   font-family:'Geist Mono',monospace;font-size:9px;font-weight:300;letter-spacing:0.08em;
-  padding:2px 9px;border:0.5px solid #d0b090;color:#9a7050;
+  padding:2px 9px;border:0.5px solid #3a2810;color:#6a4e24;
   cursor:pointer;transition:all 0.15s;background:none
 }
-.ctag:hover{border-color:#6a4018;color:#2a1000}
+.ctag:hover{border-color:#7a5220;color:#dcc070}
 #gestureBtn{
   position:fixed;top:2.4rem;right:2.5rem;z-index:20;
   width:34px;height:34px;border-radius:50%;
-  border:1px solid #8a6840;background:none;cursor:pointer;
+  border:1px solid #3a2810;background:none;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   transition:background 0.2s,border-color 0.2s
 }
 #gestureBtn svg{
-  width:15px;height:15px;stroke:#6a4c28;fill:none;
+  width:15px;height:15px;stroke:#907848;fill:none;
   stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
   transition:stroke 0.2s
 }
-#gestureBtn:hover{border-color:#3a1e08;background:rgba(58,30,8,0.05)}
-#gestureBtn:hover svg{stroke:#3a1e08}
-#gestureBtn.loading{border-color:#bbb;animation:gfade 0.7s ease-in-out infinite alternate}
-#gestureBtn.loading svg{stroke:#bbb}
+#gestureBtn:hover{border-color:#e8c870;background:rgba(232,200,112,0.06)}
+#gestureBtn:hover svg{stroke:#e8c870}
+#gestureBtn.loading{border-color:#555;animation:gfade 0.7s ease-in-out infinite alternate}
+#gestureBtn.loading svg{stroke:#555}
 @keyframes gfade{from{opacity:0.35}to{opacity:0.75}}
 #gestureBtn.active{
-  border-color:#b86820;background:rgba(184,104,32,0.1);
-  box-shadow:0 0 10px 3px rgba(184,104,32,0.28),0 0 22px 6px rgba(184,104,32,0.12)
+  border-color:#d49228;background:rgba(212,146,40,0.12);
+  box-shadow:0 0 10px 3px rgba(212,146,40,0.35),0 0 22px 6px rgba(212,146,40,0.15)
 }
-#gestureBtn.active svg{stroke:#b86820}
+#gestureBtn.active svg{stroke:#d49228}
 /* video kept off-screen — MediaPipe needs it but user never sees it */
 #gestureVideo{position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
-#resetBtn{
+#topleft-nav{
   position:fixed;top:2.4rem;left:2.5rem;
-  z-index:20;display:flex;align-items:center;gap:0.5rem;
+  z-index:20;display:flex;align-items:center;gap:1.6rem;
+}
+#resetBtn{
+  display:flex;align-items:center;gap:0.5rem;
   background:none;border:none;cursor:pointer;padding:0;
 }
 #resetBtn .rb-icon{
   width:22px;height:22px;border-radius:50%;
-  border:1px solid #8a6840;
+  border:1px solid #3a2810;
   display:flex;align-items:center;justify-content:center;
   transition:border-color 0.2s,background 0.2s;
   flex-shrink:0;
 }
 #resetBtn .rb-icon svg{
   width:10px;height:10px;
-  stroke:#6a4c28;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke:#907848;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
   transition:stroke 0.2s;
 }
 #resetBtn .rb-label{
   font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:400;
-  letter-spacing:0.22em;text-transform:uppercase;color:#6a4c28;
+  letter-spacing:0.22em;text-transform:uppercase;color:#907848;
   transition:color 0.2s;
 }
-#resetBtn:hover .rb-icon{border-color:#3a1e08;background:rgba(58,30,8,0.06)}
-#resetBtn:hover .rb-icon svg{stroke:#3a1e08}
-#resetBtn:hover .rb-label{color:#3a1e08}
+#resetBtn:hover .rb-icon{border-color:#e8c870;background:rgba(232,200,112,0.06)}
+#resetBtn:hover .rb-icon svg{stroke:#e8c870}
+#resetBtn:hover .rb-label{color:#e8c870}
 @media(max-width:600px){
   #resetBtn .rb-label{display:none}
   #resetBtn .rb-icon{width:30px;height:30px}
   #resetBtn .rb-icon svg{width:13px;height:13px}
 }
+#aboutBtn{
+  display:flex;align-items:center;gap:0.5rem;
+  background:none;border:none;cursor:pointer;padding:0;
+}
+#aboutBtn .ab-icon{
+  width:22px;height:22px;border-radius:50%;
+  border:1px solid #3a2810;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.2s,background 0.2s;flex-shrink:0;
+}
+#aboutBtn .ab-icon svg{
+  width:10px;height:10px;stroke:#907848;fill:none;
+  stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke 0.2s;
+}
+#aboutBtn .ab-label{
+  font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:400;
+  letter-spacing:0.22em;text-transform:uppercase;color:#907848;
+  transition:color 0.2s;
+}
+#aboutBtn:hover .ab-icon{border-color:#e8c870;background:rgba(232,200,112,0.06)}
+#aboutBtn:hover .ab-icon svg{stroke:#e8c870}
+#aboutBtn:hover .ab-label{color:#e8c870}
+
+/* ── ABOUT PANEL ── */
+#aboutPanel{
+  position:fixed;inset:0;z-index:40;
+  background:#120d06;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1);
+  overflow-y:auto;padding:5rem 2rem 4rem;
+}
+#aboutPanel.open{opacity:1;pointer-events:all}
+#aboutClose{
+  position:fixed;top:2rem;right:2.5rem;
+  font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;
+  letter-spacing:0.25em;text-transform:uppercase;
+  color:#5a4020;cursor:pointer;background:none;border:none;padding:0;
+  transition:color 0.2s;z-index:41;
+}
+#aboutClose:hover{color:#dcc070}
+#aboutContent{max-width:620px;width:100%}
+.ab-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,6vw,74px);font-weight:300;font-style:italic;
+  color:#c8a868;letter-spacing:0.02em;line-height:1;
+  margin-bottom:1.1rem;
+  text-align:center;
+}
+.ab-rule{width:44px;height:0.5px;background:#6a4a18;margin:0 auto 3rem}
+.ab-body{display:flex;flex-direction:column;gap:2rem;margin-bottom:4rem;text-align:center}
+.ab-body p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:300;line-height:2;color:#b89050;
+}
+#aboutContent{text-align:center}
+.ab-insta{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  font-family:'Geist Mono',monospace;font-size:8.5px;font-weight:300;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:#6a4e24;text-decoration:none;
+  border-bottom:0.5px solid #2e1e0a;padding-bottom:0.35rem;
+  transition:color 0.2s,border-color 0.2s;
+}
+.ab-insta:hover{color:#dcc070;border-bottom-color:#7a5220}
+.ab-insta svg{
+  width:14px;height:14px;stroke:currentColor;fill:none;
+  stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;
+}
+/* light overrides */
+body.light #aboutPanel{background:#f4edd8}
+body.light #aboutClose{color:#9a7050}
+body.light #aboutClose:hover{color:#2a1000}
+body.light .ab-heading{color:#2a1000}
+body.light .ab-rule{background:#c4a060}
+body.light .ab-body p{color:#4a3020}
+body.light .ab-insta{color:#9a7050;border-bottom-color:#d0b090}
+body.light .ab-insta:hover{color:#2a1000;border-bottom-color:#6a4018}
+body.light #aboutBtn .ab-icon{border-color:#8a6840}
+body.light #aboutBtn .ab-icon svg{stroke:#6a4c28}
+body.light #aboutBtn .ab-label{color:#6a4c28}
+body.light #aboutBtn:hover .ab-icon{border-color:#3a1e08;background:rgba(58,30,8,0.06)}
+body.light #aboutBtn:hover .ab-icon svg{stroke:#3a1e08}
+body.light #aboutBtn:hover .ab-label{color:#3a1e08}
 #zoom{
   position:fixed;bottom:2.5rem;right:2.5rem;
   z-index:20;display:flex;flex-direction:column;gap:0.5rem
 }
 .zb{
   font-family:'Geist Mono',monospace;font-size:14px;font-weight:300;
-  color:#b09070;background:none;border:0.5px solid #c8a878;
+  color:#5a4020;background:none;border:0.5px solid #2e1e0a;
   width:32px;height:32px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   transition:color 0.2s,border-color 0.2s;line-height:1
 }
-.zb:hover{color:#2a1000;border-color:#6a4018}
+.zb:hover{color:#dcc070;border-color:#7a5220}
+
+/* ── THEME TOGGLE ── */
+#themeToggle{
+  position:fixed;top:5.6rem;left:50%;transform:translateX(-50%);
+  z-index:25;display:flex;align-items:center;gap:0.55rem;
+  font-family:'Geist Mono',monospace;font-size:7px;font-weight:300;
+  letter-spacing:0.28em;text-transform:uppercase;
+}
+.tt-opt{
+  background:none;border:none;padding:0;cursor:pointer;
+  font-family:inherit;font-size:inherit;font-weight:inherit;
+  letter-spacing:inherit;text-transform:inherit;
+  color:#3a2810;transition:color 0.3s;
+}
+.tt-opt.tt-active{color:#c8a868}
+.tt-sep{color:#2a1c08;pointer-events:none}
+
+/* ── LIGHT THEME OVERRIDES ── */
+body.light{background:#f4edd8}
+body.light .wm-t{color:#4a3418}
+body.light .wm-s{color:#6a5030}
+body.light .tb{color:#6a4c28}
+body.light .tb:hover{color:#3a1e08}
+body.light .tb.active::before{background:#b86820}
+body.light #sinput{color:#2a1000;border-bottom-color:#8a6840}
+body.light #sinput::placeholder{color:#7a5830}
+body.light #sinput:focus{border-bottom-color:#3a1e08}
+body.light #leftPanel{background:#f4edd8;border-right-color:#d8c8a0}
+body.light #lpclose{color:#9a7050}
+body.light #lpclose:hover{color:#2a1000}
+body.light .lp-terr{color:#2a1000;border-bottom-color:#d0b890}
+body.light .lp-item{border-bottom-color:#e8d8b8}
+body.light .lp-item:first-of-type{border-top-color:#e8d8b8}
+body.light .lp-item:hover{background:rgba(180,130,60,0.06)}
+body.light .lp-num,body.light .lp-author{color:#9a7050}
+body.light .lp-snip{color:#3a2010}
+body.light #panel{background:#f4edd8;border-left-color:#d8c8a0}
+body.light #pclose{color:#b09070}
+body.light #pclose:hover{color:#2a1000}
+body.light .p-rule{background:#6a4018}
+body.light .p-num{color:#2a1000}
+body.light .p-author{color:#9a7050}
+body.light .p-terr{border-color:#d0b090;color:#9a7050}
+body.light .p-quote{color:#3a2010;border-left-color:#c4a060;background:#ede0c0}
+body.light .p-notes{color:#4a3020}
+body.light .p-q{color:#2a1000;border-left-color:#6a4018}
+body.light .p-cl{color:#b09070}
+body.light .ctag{border-color:#d0b090;color:#9a7050}
+body.light .ctag:hover{border-color:#6a4018;color:#2a1000}
+body.light #gestureBtn{border-color:#8a6840}
+body.light #gestureBtn svg{stroke:#6a4c28}
+body.light #gestureBtn:hover{border-color:#3a1e08;background:rgba(58,30,8,0.05)}
+body.light #gestureBtn:hover svg{stroke:#3a1e08}
+body.light #gestureBtn.active{border-color:#b86820;background:rgba(184,104,32,0.1);box-shadow:0 0 10px 3px rgba(184,104,32,0.28),0 0 22px 6px rgba(184,104,32,0.12)}
+body.light #gestureBtn.active svg{stroke:#b86820}
+body.light #resetBtn .rb-icon{border-color:#8a6840}
+body.light #resetBtn .rb-icon svg{stroke:#6a4c28}
+body.light #resetBtn .rb-label{color:#6a4c28}
+body.light #resetBtn:hover .rb-icon{border-color:#3a1e08;background:rgba(58,30,8,0.06)}
+body.light #resetBtn:hover .rb-icon svg,body.light #resetBtn:hover .rb-label{color:#3a1e08}
+body.light .zb{color:#b09070;border-color:#c8a878}
+body.light .zb:hover{color:#2a1000;border-color:#6a4018}
+body.light .tt-opt{color:#c8b090}
+body.light .tt-opt.tt-active{color:#4a3418}
+body.light .tt-sep{color:#c8b090}
 
 /* ── INTRO SPLASH ── */
 #intro{
@@ -214,7 +367,7 @@ canvas{display:block;position:fixed;top:0;left:0}
   background:#f4edd8;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   cursor:default;
-  animation:introFadeOut 2.2s cubic-bezier(0.4,0,0.6,1) 16s forwards;
+  /* no auto-fade — double-click on title triggers it */
 }
 @keyframes introFadeOut{
   from{opacity:1;pointer-events:all}
@@ -227,7 +380,10 @@ canvas{display:block;position:fixed;top:0;left:0}
   color:#2a1000;letter-spacing:0.02em;line-height:1;
   opacity:0;
   animation:introSlideIn 3.0s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
+  cursor:pointer;user-select:none;
+  transition:opacity 0.2s ease;
 }
+#intro-title:hover{opacity:0.75}
 #intro-rule{
   width:clamp(36px,4vw,52px);height:0.5px;
   background:#c0a060;
@@ -274,12 +430,17 @@ canvas{display:block;position:fixed;top:0;left:0}
   <div id="intro-rule"></div>
   <div id="intro-sub">The Design Edit</div>
   <div id="intro-by">by Renaissance</div>
-  <div id="intro-hint">click anywhere to enter</div>
+  <div id="intro-hint">click intuition to enter</div>
 </div>
 
 <div id="wordmark">
   <div class="wm-t">Intuition</div>
   <div class="wm-s">57 passages · the design edit</div>
+</div>
+<div id="themeToggle">
+  <button class="tt-opt tt-active" data-theme="dark">Dark</button>
+  <span class="tt-sep">·</span>
+  <button class="tt-opt" data-theme="light">Light</button>
 </div>
 <nav id="tmenu">
   <button class="tb" data-t="Formation">Formation</button>
@@ -291,6 +452,7 @@ canvas{display:block;position:fixed;top:0;left:0}
   <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 </button>
 <video id="gestureVideo" playsinline></video>
+<div id="topleft-nav">
 <button id="resetBtn" title="Return to overview">
   <span class="rb-icon">
     <svg viewBox="0 0 12 12">
@@ -300,6 +462,17 @@ canvas{display:block;position:fixed;top:0;left:0}
   </span>
   <span class="rb-label">Overview</span>
 </button>
+<button id="aboutBtn" title="About Renaissance">
+  <span class="ab-icon">
+    <svg viewBox="0 0 12 12">
+      <line x1="2.5" y1="3.5" x2="9.5" y2="3.5"/>
+      <line x1="2.5" y1="6"   x2="9.5" y2="6"/>
+      <line x1="2.5" y1="8.5" x2="6.5" y2="8.5"/>
+    </svg>
+  </span>
+  <span class="ab-label">About</span>
+</button>
+</div>
 <div id="swrap">
   <input id="sinput" type="text" placeholder="passage no." maxlength="2" autocomplete="off">
 </div>
@@ -307,6 +480,28 @@ canvas{display:block;position:fixed;top:0;left:0}
   <button class="zb" id="zin">+</button>
   <button class="zb" id="zout">−</button>
 </div>
+<!-- ── ABOUT PANEL ── -->
+<div id="aboutPanel">
+  <button id="aboutClose">Close</button>
+  <div id="aboutContent">
+    <div class="ab-heading">what is renaissance?</div>
+    <div class="ab-rule"></div>
+    <div class="ab-body">
+      <p>Renaissance studies and builds culture at the intersection of art, philosophy, science, and technology. We are an exclusive, invite-only club for polymaths, people who refuse to be defined by a single discipline, and who find the most interesting thinking happens at the edges where fields collide.</p>
+      <p>We believe the best conversations happen in small rooms with the right people. Every gathering we design brings concepts together that don't usually share a room. Design and neuroscience. Music and mathematics. Philosophy and technology. Not as an academic exercise, just to see what happens when you put two worlds in conversation with each other. That's where the good stuff is. No performance, no agenda. Just people who take ideas seriously, talking like it. A conversation of equals.</p>
+      <p>The end goal is simple, and not simple at all: to build a city-level culture where depth is the standard. Where Hyderabad becomes a place known not just for its output, but for the quality of thought behind it. Renaissance is how that happens, slowly and deliberately, one honest conversation at a time.</p>
+    </div>
+    <a class="ab-insta" href="https://www.instagram.com/therenaissance.in/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+      @therenaissance.in
+    </a>
+  </div>
+</div>
+
 <div id="leftPanel">
   <button id="lpclose">Close</button>
   <div id="lpbody"></div>
@@ -409,7 +604,7 @@ const SHELL_K  = 0.014; // shell spring constant
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
-renderer.setClearColor(0xf4edd8,1);
+renderer.setClearColor(0x120d06,1);
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -552,7 +747,7 @@ PASSAGES.forEach((p,i) => {
   glowBaseOpa.push(bo);
 
   const geo  = new THREE.SphereGeometry(r,16,12);
-  const mat  = new THREE.MeshBasicMaterial({color: p.id===57 ? 0xf0a020 : 0xb86820,transparent:true,opacity:1});
+  const mat  = new THREE.MeshBasicMaterial({color: p.id===57 ? 0xf8d060 : 0xe09038,transparent:true,opacity:1});
   const mesh = new THREE.Mesh(geo,mat);
   mesh.position.copy(positions[i]);
   mesh.userData.idx = i;
@@ -573,7 +768,7 @@ PASSAGES.forEach((p,i) => {
 const edgeLines = EDGES.map(([iA,iB]) => {
   const pts = [positions[iA].clone(), positions[iB].clone()];
   const geo = new THREE.BufferGeometry().setFromPoints(pts);
-  const mat = new THREE.LineBasicMaterial({color:0x4a2808,transparent:true,opacity:0.38});
+  const mat = new THREE.LineBasicMaterial({color:0xb07828,transparent:true,opacity:0.55});
   const line = new THREE.Line(geo,mat);
   scene.add(line);
   return {line,mat,iA,iB,tA:PASSAGES[iA].territory,tB:PASSAGES[iB].territory};
@@ -600,7 +795,7 @@ function setFilter(t) {
     activeTerritory = null;
     document.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
     nodeZtgt.fill(0); nodeOtgt.fill(1); nodeGtgt.fill(1);
-    edgeOtgt.fill(0.38);
+    edgeOtgt.fill(0.55);
   } else {
     activeTerritory = t;
     document.querySelectorAll('.tb').forEach(b => b.classList.toggle('active', b.dataset.t===t));
@@ -740,7 +935,7 @@ function doBurst() {
   }
 
   // Edges fade in after nodes have started spreading
-  setTimeout(() => { edgeOtgt.fill(0.38); }, 500);
+  setTimeout(() => { edgeOtgt.fill(0.55); }, 500);
 
   burstStartTime = performance.now();
   burstAnim      = true;
@@ -1036,30 +1231,70 @@ window.addEventListener('resize',()=>{
   renderer.setSize(innerWidth,innerHeight);
 });
 
+// ── ABOUT PANEL ──────────────────────────────────────────────────────────────
+const aboutPanel = document.getElementById('aboutPanel');
+document.getElementById('aboutBtn').addEventListener('click', () => {
+  aboutPanel.classList.add('open');
+});
+document.getElementById('aboutClose').addEventListener('click', () => {
+  aboutPanel.classList.remove('open');
+});
+// close on backdrop click
+aboutPanel.addEventListener('click', e => {
+  if (e.target === aboutPanel) aboutPanel.classList.remove('open');
+});
+
+// expose doBurst so the intro handler (outside module) can call it
+window._doBurst = doBurst;
+
+// ── THEME TOGGLE ─────────────────────────────────────────────────────────────
+let currentTheme = 'dark';
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  const dark = theme === 'dark';
+
+  // CSS
+  document.body.classList.toggle('light', !dark);
+
+  // Three.js renderer background
+  renderer.setClearColor(dark ? 0x120d06 : 0xf4edd8, 1);
+
+  // Node colours
+  coreMats.forEach((mat, i) => {
+    mat.color.setHex(PASSAGES[i].id === 57
+      ? (dark ? 0xf8d060 : 0xf0a020)
+      : (dark ? 0xe09038 : 0xb86820));
+  });
+
+  // Edge colours + opacity
+  const edgeDef = dark ? 0.55 : 0.38;
+  edgeLines.forEach(({mat}) => mat.color.setHex(dark ? 0xb07828 : 0x4a2808));
+  if (!activeTerritory) edgeOtgt.fill(edgeDef);
+
+  // Toggle button active state
+  document.querySelectorAll('.tt-opt').forEach(btn =>
+    btn.classList.toggle('tt-active', btn.dataset.theme === theme)
+  );
+}
+
+document.querySelectorAll('.tt-opt').forEach(btn =>
+  btn.addEventListener('click', () => applyTheme(btn.dataset.theme))
+);
+
 /* ── INTRO SPLASH HANDLER ── */
 (function(){
   const intro = document.getElementById('intro');
-  if (!intro) return;
+  const title = document.getElementById('intro-title');
+  if (!intro || !title) return;
 
-  function dismiss() {
-    intro.style.transition = 'opacity 0.7s cubic-bezier(0.4,0,0.6,1)';
-    intro.style.animation = 'none';
+  title.addEventListener('click', function() {
+    // Fade out the intro — central node is waiting underneath
+    intro.style.transition = 'opacity 1.4s cubic-bezier(0.4,0,0.6,1)';
     intro.style.opacity = '0';
     intro.style.pointerEvents = 'none';
-    setTimeout(() => intro.remove(), 750);
-  }
-
-  // Auto-remove when the CSS fade-out animation finishes (~4.8s total)
-  intro.addEventListener('animationend', () => intro.remove());
-
-  // Click anywhere on the intro to skip early
-  intro.addEventListener('click', dismiss);
-
-  // Press any key to skip
-  document.addEventListener('keydown', function onKey() {
-    dismiss();
-    document.removeEventListener('keydown', onKey);
-  }, { once: true });
+    setTimeout(() => intro.remove(), 1500);
+  });
 })();
 </script>
 </body>
