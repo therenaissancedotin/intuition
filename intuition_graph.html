@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intuition — 57 Passages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#f4edd8}
+canvas{display:block;position:fixed;top:0;left:0}
+#wordmark{
+  position:fixed;top:2.5rem;left:50%;transform:translateX(-50%);
+  text-align:center;z-index:20;pointer-events:none
+}
+.wm-t{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;font-weight:300;color:#4a3418;letter-spacing:0.01em}
+.wm-s{font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:300;letter-spacing:0.32em;text-transform:uppercase;color:#6a5030;margin-top:0.3rem}
+#tmenu{
+  position:fixed;left:2.5rem;top:50%;transform:translateY(-50%);
+  z-index:20;display:flex;flex-direction:column;gap:1.75rem
+}
+.tb{
+  font-family:'Geist Mono',monospace;font-size:8.5px;font-weight:400;
+  letter-spacing:0.24em;text-transform:uppercase;
+  color:#6a4c28;cursor:pointer;background:none;border:none;padding:0;
+  text-align:left;transition:color 0.25s;
+  display:flex;align-items:center;gap:0.55rem
+}
+.tb::before{
+  content:'';display:block;
+  width:4px;height:4px;border-radius:50%;
+  background:transparent;flex-shrink:0;
+  transition:background 0.25s
+}
+.tb:hover{color:#3a1e08}
+.tb.active{color:#6a4c28}
+.tb.active::before{background:#b86820}
+#swrap{position:fixed;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:20}
+#sinput{
+  font-family:'Geist Mono',monospace;font-size:11px;font-weight:400;
+  letter-spacing:0.15em;color:#2a1000;background:transparent;
+  border:none;border-bottom:1px solid #8a6840;
+  padding:0.4rem 0;width:140px;text-align:center;outline:none;
+  transition:border-color 0.2s
+}
+#sinput::placeholder{color:#7a5830}
+#sinput:focus{border-color:#3a1e08}
+/* ── LEFT PANEL ── */
+#leftPanel{
+  position:fixed;top:0;left:0;
+  width:clamp(280px,28vw,380px);height:100%;
+  background:#f4edd8;border-right:0.5px solid #d8c8a0;
+  transform:translateX(-100%);
+  transition:transform 0.48s cubic-bezier(0.16,1,0.3,1);
+  z-index:25;overflow-y:auto;
+  padding:4rem 2rem 4rem 2.5rem;
+  display:flex;flex-direction:column;gap:0
+}
+#leftPanel.open{transform:translateX(0)}
+#lpclose{
+  position:absolute;top:1.75rem;right:1.5rem;
+  font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;
+  letter-spacing:0.25em;text-transform:uppercase;
+  color:#9a7050;cursor:pointer;background:none;border:none;padding:0;
+  transition:color 0.2s
+}
+#lpclose:hover{color:#2a1000}
+.lp-terr{
+  font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;font-style:italic;
+  color:#2a1000;line-height:1.1;margin-bottom:2.5rem;
+  border-bottom:0.5px solid #d0b890;padding-bottom:1.25rem
+}
+.lp-item{
+  display:flex;align-items:flex-start;gap:0.85rem;
+  width:100%;background:none;border:none;
+  border-bottom:0.5px solid #e8d8b8;
+  padding:0.85rem 0;cursor:pointer;text-align:left;
+  transition:background 0.15s
+}
+.lp-item:hover{background:rgba(180,130,60,0.06)}
+.lp-item:first-of-type{border-top:0.5px solid #e8d8b8}
+.lp-num{
+  font-family:'Geist Mono',monospace;font-size:9px;font-weight:400;
+  letter-spacing:0.08em;color:#9a7050;
+  min-width:22px;padding-top:2px;flex-shrink:0
+}
+.lp-info{display:flex;flex-direction:column;gap:0.2rem}
+.lp-author{
+  font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:300;
+  letter-spacing:0.14em;text-transform:uppercase;color:#9a7050
+}
+.lp-snip{
+  font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:300;font-style:italic;
+  color:#3a2010;line-height:1.45
+}
+#sinput.err{border-color:#888;animation:shake 0.3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}33%{transform:translateX(-4px)}66%{transform:translateX(4px)}}
+#panel{
+  position:fixed;top:0;right:0;
+  width:clamp(340px, 40vw, 680px);height:100%;
+  background:#f4edd8;border-left:0.5px solid #d8c8a0;
+  transform:translateX(100%);
+  transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  z-index:30;overflow-y:auto;
+  padding:3.5rem 3.5rem 5rem
+}
+#panel.open{transform:translateX(0)}
+#pclose{
+  position:absolute;top:1.75rem;right:2rem;
+  font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;
+  letter-spacing:0.25em;text-transform:uppercase;
+  color:#b09070;cursor:pointer;background:none;border:none;padding:0;
+  transition:color 0.2s
+}
+#pclose:hover{color:#2a1000}
+.p-rule{width:100%;height:1px;background:#6a4018;margin-bottom:1.75rem}
+.p-num{font-family:'Geist Mono',monospace;font-size:13px;font-weight:400;letter-spacing:0.1em;color:#2a1000;margin-bottom:0.35rem}
+.p-author{font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:#9a7050;margin-bottom:0.35rem;line-height:1.8}
+.p-terr{display:inline-block;font-family:'Geist Mono',monospace;font-size:7px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;padding:2px 8px;border:0.5px solid #d0b090;color:#9a7050;margin-bottom:2rem}
+.p-quote{
+  font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;font-style:italic;
+  line-height:1.75;color:#3a2010;
+  padding:1.5rem 1.5rem;border-left:1px solid #c4a060;background:#ede0c0;
+  margin-bottom:1.75rem
+}
+.p-notes{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;line-height:1.9;color:#4a3020;margin-bottom:1.75rem}
+.p-q{
+  font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;font-style:italic;
+  line-height:1.55;color:#2a1000;
+  padding:0.75rem 0 0.75rem 1.25rem;
+  border-left:1.5px solid #6a4018;
+  margin-bottom:2rem
+}
+.p-cl{font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:#b09070;margin-bottom:0.75rem}
+.p-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.ctag{
+  font-family:'Geist Mono',monospace;font-size:9px;font-weight:300;letter-spacing:0.08em;
+  padding:2px 9px;border:0.5px solid #d0b090;color:#9a7050;
+  cursor:pointer;transition:all 0.15s;background:none
+}
+.ctag:hover{border-color:#6a4018;color:#2a1000}
+#gestureBtn{
+  position:fixed;top:2.4rem;right:2.5rem;z-index:20;
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid #8a6840;background:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s,border-color 0.2s
+}
+#gestureBtn svg{
+  width:15px;height:15px;stroke:#6a4c28;fill:none;
+  stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke 0.2s
+}
+#gestureBtn:hover{border-color:#3a1e08;background:rgba(58,30,8,0.05)}
+#gestureBtn:hover svg{stroke:#3a1e08}
+#gestureBtn.loading{border-color:#bbb;animation:gfade 0.7s ease-in-out infinite alternate}
+#gestureBtn.loading svg{stroke:#bbb}
+@keyframes gfade{from{opacity:0.35}to{opacity:0.75}}
+#gestureBtn.active{
+  border-color:#b86820;background:rgba(184,104,32,0.1);
+  box-shadow:0 0 10px 3px rgba(184,104,32,0.28),0 0 22px 6px rgba(184,104,32,0.12)
+}
+#gestureBtn.active svg{stroke:#b86820}
+/* video kept off-screen — MediaPipe needs it but user never sees it */
+#gestureVideo{position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+#resetBtn{
+  position:fixed;top:2.4rem;left:2.5rem;
+  z-index:20;display:flex;align-items:center;gap:0.5rem;
+  background:none;border:none;cursor:pointer;padding:0;
+}
+#resetBtn .rb-icon{
+  width:22px;height:22px;border-radius:50%;
+  border:1px solid #8a6840;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.2s,background 0.2s;
+  flex-shrink:0;
+}
+#resetBtn .rb-icon svg{
+  width:10px;height:10px;
+  stroke:#6a4c28;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke 0.2s;
+}
+#resetBtn .rb-label{
+  font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:400;
+  letter-spacing:0.22em;text-transform:uppercase;color:#6a4c28;
+  transition:color 0.2s;
+}
+#resetBtn:hover .rb-icon{border-color:#3a1e08;background:rgba(58,30,8,0.06)}
+#resetBtn:hover .rb-icon svg{stroke:#3a1e08}
+#resetBtn:hover .rb-label{color:#3a1e08}
+@media(max-width:600px){
+  #resetBtn .rb-label{display:none}
+  #resetBtn .rb-icon{width:30px;height:30px}
+  #resetBtn .rb-icon svg{width:13px;height:13px}
+}
+#zoom{
+  position:fixed;bottom:2.5rem;right:2.5rem;
+  z-index:20;display:flex;flex-direction:column;gap:0.5rem
+}
+.zb{
+  font-family:'Geist Mono',monospace;font-size:14px;font-weight:300;
+  color:#b09070;background:none;border:0.5px solid #c8a878;
+  width:32px;height:32px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:color 0.2s,border-color 0.2s;line-height:1
+}
+.zb:hover{color:#2a1000;border-color:#6a4018}
+
+/* ── INTRO SPLASH ── */
+#intro{
+  position:fixed;inset:0;z-index:300;
+  background:#f4edd8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:default;
+  animation:introFadeOut 2.2s cubic-bezier(0.4,0,0.6,1) 16s forwards;
+}
+@keyframes introFadeOut{
+  from{opacity:1;pointer-events:all}
+  to{opacity:0;pointer-events:none}
+}
+#intro-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,8vw,96px);
+  font-weight:300;font-style:italic;
+  color:#2a1000;letter-spacing:0.02em;line-height:1;
+  opacity:0;
+  animation:introSlideIn 3.0s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
+}
+#intro-rule{
+  width:clamp(36px,4vw,52px);height:0.5px;
+  background:#c0a060;
+  margin:1.4rem 0 1.2rem;
+  opacity:0;
+  animation:introSlideIn 2.0s ease 2.4s forwards;
+}
+#intro-sub{
+  font-family:'Geist Mono',monospace;
+  font-size:clamp(8.5px,1vw,12px);
+  font-weight:300;letter-spacing:0.46em;
+  text-transform:uppercase;color:#6a4c28;
+  opacity:0;
+  animation:introSlideIn 2.4s cubic-bezier(0.16,1,0.3,1) 2.4s forwards;
+}
+#intro-by{
+  font-family:'Geist Mono',monospace;
+  font-size:clamp(7px,0.7vw,9px);
+  font-weight:300;letter-spacing:0.38em;
+  text-transform:uppercase;color:#9a7050;
+  margin-top:0.6rem;
+  opacity:0;
+  animation:introSlideIn 2.4s cubic-bezier(0.16,1,0.3,1) 3.2s forwards;
+}
+#intro-hint{
+  position:absolute;bottom:3rem;
+  font-family:'Geist Mono',monospace;
+  font-size:7px;font-weight:300;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:#c0a060;
+  opacity:0;
+  animation:introSlideIn 1.6s ease 5.2s forwards;
+}
+@keyframes introSlideIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+<!-- ── INTRO SPLASH ── -->
+<div id="intro">
+  <div id="intro-title">Intuition</div>
+  <div id="intro-rule"></div>
+  <div id="intro-sub">The Design Edit</div>
+  <div id="intro-by">by Renaissance</div>
+  <div id="intro-hint">click anywhere to enter</div>
+</div>
+
+<div id="wordmark">
+  <div class="wm-t">Intuition</div>
+  <div class="wm-s">57 passages · the design edit</div>
+</div>
+<nav id="tmenu">
+  <button class="tb" data-t="Formation">Formation</button>
+  <button class="tb" data-t="Process">Process</button>
+  <button class="tb" data-t="Ritual">Ritual</button>
+  <button class="tb" data-t="Legacy">Legacy</button>
+</nav>
+<button id="gestureBtn" title="Hand gesture control">
+  <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+<video id="gestureVideo" playsinline></video>
+<button id="resetBtn" title="Return to overview">
+  <span class="rb-icon">
+    <svg viewBox="0 0 12 12">
+      <path d="M10 6A4 4 0 1 1 7 2.1"/>
+      <polyline points="7 0 7 2.5 9.5 2.5"/>
+    </svg>
+  </span>
+  <span class="rb-label">Overview</span>
+</button>
+<div id="swrap">
+  <input id="sinput" type="text" placeholder="passage no." maxlength="2" autocomplete="off">
+</div>
+<div id="zoom">
+  <button class="zb" id="zin">+</button>
+  <button class="zb" id="zout">−</button>
+</div>
+<div id="leftPanel">
+  <button id="lpclose">Close</button>
+  <div id="lpbody"></div>
+</div>
+<div id="panel">
+  <button id="pclose">Close</button>
+  <div id="pbody"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const PASSAGES = [
+{id:1,author:`Donald Miller`,source:`Blue Like Jazz`,quote:`I never liked jazz music because jazz music doesn't resolve. But I was outside the Bagdad Theater in Portland one night when I saw a man playing the saxophone. I stood there for fifteen minutes, and he never opened his eyes.\n\nAfter that I liked jazz music.\n\nSometimes you have to watch somebody love something before you can love it yourself. It is as if they are showing you the way.\n\nI used to not like God because God didn't resolve. But that was before any of this happened.`,territory:`Formation`,notes:`this is the opening passage for the evening. its short, completely human, non-design, and it answers its own question before anyone has to say a word. the reason i love it is because it gets at something true about how taste actually forms. not through education or intention. through witnessing someone else's devotion. you borrow their belief before you build your own. think about how many things we love because of a person and not because of the thing itself. a song a teacher played. a film a friend forced you to sit through. a building your father pointed at. the thing came in through a person. the question underneath this is about who those people were.`,question:`what did you have to watch someone else love before you could love it yourself?`,connects:[47,9]},
+{id:2,author:`Jaiya John`,source:null,quote:`If no one sees your art, it is still a revolution. You freed yourself, did you not?`,territory:`Formation`,notes:`this one sits quietly but its actually a provocation against the entire attention economy. most designers in that room are making things for someone to see, for a client, for instagram, for a brief. this asks what happens when you strip the audience entirely. does the work still matter? and the deeper question, are you making things to free yourself or to be seen? both are honest but they produce very different work.`,question:`have you ever made something that no one saw, and did it still change you?`,connects:[42,53]},
+{id:3,author:`C.S. Lewis`,source:null,quote:`There are always plenty of rivals to our work. We are always falling in love or quarrelling, looking for jobs or fearing to lose them, getting ill and recovering, following public affairs. If we let ourselves, we shall always be waiting for some distraction or other to end before we can really get down to our work. The only people who achieve much are those who want knowledge so badly that they seek it while the conditions are still unfavourable. Favourable conditions never come.`,territory:`Formation`,notes:`everyone in that room has something they've been waiting for the right moment to start. a project, a body of work, a direction. lewis is saying the waiting is the problem. conditions will never be right because right conditions are a fantasy we use to protect ourselves from starting. but i also want to push back on this in conversation because sometimes the not-starting is itself a form of accumulation. sometimes you're filling the well before you begin. the question is whether you're genuinely filling or genuinely avoiding. those look very similar from the outside.`,question:`what have you been waiting for the right conditions to start, and what would it cost you to start anyway?`,connects:[26,46]},
+{id:4,author:`Robert Fritz`,source:null,quote:`The reason you would create anything is because you love it enough to see it exist.`,territory:`Formation`,notes:`one sentence. i keep coming back to it. not because you want credit. not because you want money. not because someone asked you to. because you love it enough to bring it into the world. the creation is an act of love toward the thing itself. this is the foundation of 42 and 57. if you don't feel this about what you're working on, something is off. worth asking the room directly, do you love what you're making right now enough to see it exist, or are you executing something?`,question:`what are you working on right now that you love enough to see it exist, just for itself?`,connects:[42,57]},
+{id:5,author:`Dean Keith Simonton`,source:`Creative productivity`,quote:`Within a given creator's career, the ratio of major works to total works is roughly constant and uncorrelated with age, experience, or career stage. The quality-to-quantity ratio doesn't improve as you get better. What changes is the absolute number of attempts. The implication is counterintuitive: the periods when a creator produces their greatest works are also the periods when they produce their worst works, because both are downstream of producing more work.`,territory:`Formation`,notes:null,question:null,connects:[6]},
+{id:6,author:`Dean Keith Simonton`,source:`Creative productivity`,quote:`Beethoven's most productive years gave us the late quartets and a pile of forgettable occasional pieces. Same for Picasso, Edison, Bach, Einstein. Simonton's term for the underlying process is "constant probability of success" — each new work is roughly an independent draw from the same quality distribution, so the way to get more hits is to take more draws.`,territory:`Formation`,notes:null,question:null,connects:[5]},
+{id:7,author:`Julia Cameron`,source:`The Artist's Way`,quote:`A painting is never finished. It simply stops in interesting places. A book is never finished. But at a certain point you stop writing it and go on the next thing. A film is never cut perfectly, but at a certain point you let go and call it done. That is a normal part of creativity — letting go. We always do the best that we can by the light we have to see by.`,territory:`Formation`,notes:null,question:null,connects:[26]},
+{id:8,author:`Agnes Varda`,source:null,quote:`I'm curious. Period. I find everything interesting. Real life. Fake life. Objects. Flowers. Cats. But mostly people. If you keep your eyes open and your mind open, everything can be interesting. The secret is that there is no secret.`,territory:`Formation`,notes:`varda spent seven decades making work and her answer to what kept her going was just one word, curious. not disciplined, not driven, not motivated. curious. there's something very freeing about that. it means the input never stops because everything is input. the question for the room is what they're actually curious about right now versus what they feel they should be curious about. those are often very different lists.`,question:`what are you genuinely curious about right now, not what you think you should be into?`,connects:[9,35]},
+{id:9,author:`Robert Greene`,source:`Mastery`,quote:`The difference then is not in some initial creative power of the brain, but in how we look at the world and the fluidity with which we can reframe what we see. Creativity and adaptability are inseparable.`,territory:`Formation`,notes:`this is important because it removes the myth of the gifted creative. it's not about how much raw creative power you were born with. it's about the flexibility of your perception. can you look at the same thing and see it differently. the best designers in any room are the ones who can reframe fastest. but this is also a learnable thing, its not fixed. which raises the question, what conditions help you reframe better. certain music? being in a new city? reading outside your field? the room will have very different answers.`,question:`what is the thing that most reliably helps you see differently, and are you protecting access to it?`,connects:[11,20]},
+{id:10,author:`Ottessa Moshfegh`,source:null,quote:`I wish that future novelists would reject the pressure to write for the betterment of society. Art is not media. A novel is a literary work of art meant to expand consciousness. We need novels that live in an amoral universe. We have imaginations for a reason. We need characters in novels to be free to range into the dark and wrong. How else will we understand ourselves?`,territory:`Formation`,notes:`this one will split the room and that's exactly what it should do. moshfegh is making a radical claim, that art has no obligation to be good for you, and that the attempt to make it responsible actually makes it smaller. for designers this is particularly sharp because design always has a brief, always has a purpose, always has someone it's supposed to serve. so when does design get to just be? someone in that room will push back hard on this. that pushback is the conversation.`,question:`is your work trying to say something, or trying to be something? and do you think it has a responsibility to be good for people?`,connects:[12,13,55]},
+{id:11,author:`Twyla Tharp`,source:`The Creative Habit`,quote:`George Harrison once decided, as a game, to write a song based on the first book he saw at his mother's house. Picking one up at random, he opened it and saw the phrase "gently weeps," whereupon he promptly wrote his first great song, While My Guitar Gently Weeps. Giving yourself a handicap to overcome will force you to think in a new and slightly different way, which is the prime goal of scratching.`,territory:`Formation`,notes:`the story is everything here. one of the greatest songs ever written came from a game. a self-imposed constraint with no logic behind it. what this tells me is that the creative process is not always solemn or deliberate. sometimes it starts as play and becomes profound. the constraint doesn't have to be meaningful to produce meaningful work. the constraint just has to force you off the path you would have taken anyway.`,question:`what is the last constraint or game you gave yourself, and what did it force out of you that you wouldn't have found otherwise?`,connects:[20,23]},
+{id:12,author:`Catherine Ricketts`,source:`Mother Artist`,quote:`Because our communities need art made by those who can't take their eyes off of the vulnerable ones of this world. We need a visual culture, a literary culture, a culture of performance that wakes us up to the dignity of every person. An artist who has lost a child refuses to explain away tragedy, and companions all who grieve. An artist who's been through the calamity of childbirth shows us women's vulnerability and strength.`,territory:`Formation`,notes:`ricketts is writing about maternal virtues but the deeper point is about specificity of care. great art comes from someone who cannot look away from a specific thing in the world. not everything, not abstract humanity, but something particular. the designers in that room all have something they cannot look away from. some of them know what it is. some of them have buried it under the work they're supposed to be doing.`,question:`what in the world are you unable to look away from, and does your work know that about you?`,connects:[10,49]},
+{id:13,author:`Catherine Ricketts`,source:`Mother Artist`,quote:`We need artists who re-imagine women's desire in all its complexity. We need artists who rightly balance self-emptying with self-possession, and artists who stand up for others' dignity, and artists who give themselves in interdependence to their communities. If art has the power to change minds, if art has the power to shift public opinion, if art has the power to shape new worlds, then imagine with me a world lit by this constellation of maternal virtues. It's luminous.`,territory:`Formation`,notes:`ricketts is writing about maternal virtues but the deeper point is about specificity of care. great art comes from someone who cannot look away from a specific thing in the world. not everything, not abstract humanity, but something particular. the designers in that room all have something they cannot look away from. some of them know what it is. some of them have buried it under the work they're supposed to be doing.`,question:`what in the world are you unable to look away from, and does your work know that about you?`,connects:[10,49]},
+{id:14,author:`Alexander Zander Phelps`,source:null,quote:`Unused faculties atrophy. And when faculties atrophy, systems built on compliance thrive. They reward predictability. Anger and fear make us predictable. Creativity, curiosity, and divergent thinking make us harder to steer. Emotional manipulation becomes simpler when imagination shrinks.`,territory:`Process`,notes:`this one has a political edge that i find really interesting for a design room. the argument is that the atrophy of creativity is not just a personal problem, it's how systems maintain control. compliant, predictable people are easier to steer. creative, curious, divergent people are harder. so staying creative is almost an act of resistance. and the cultivation of internal stability through play, that's phelps' answer. not protest, not systems change, but play.`,question:`what part of your creative faculty have you stopped using because it wasn't useful to anyone?`,connects:[55,21]},
+{id:15,author:`Alexander Zander Phelps`,source:null,quote:`So where does sovereignty begin? Not in Washington or Silicon Valley. It begins with self-regulation. I cannot control the global news cycle, but I can control my nervous system. I can decide whether I will outsource my emotional state to the latest headline or cultivate internal stability. For me, that cultivation happens through play.`,territory:`Process`,notes:`this one has a political edge that i find really interesting for a design room. the argument is that the atrophy of creativity is not just a personal problem, it's how systems maintain control. compliant, predictable people are easier to steer. creative, curious, divergent people are harder. so staying creative is almost an act of resistance. and the cultivation of internal stability through play, that's phelps' answer.`,question:`what part of your creative faculty have you stopped using because it wasn't useful to anyone?`,connects:[55,21]},
+{id:16,author:`Ray Bradbury`,source:null,quote:`You collect a lot of data. You do a lot of thinking away from your typewriter. But at the typewriter, you should be living. The worst thing you do when you think is lie. You can make up reasons that are not true for the things you did. And what you're trying to do as a creative person is surprise yourself. Find out who you really are and try not to lie. Try to tell the truth all the time. The only way to do this is by being very active and very emotional.`,territory:`Process`,notes:`bradbury had a sign over his typewriter for 25 years that said don't think. that's the whole thing. the moment you start explaining to yourself why you're making a decision, you've left the work and entered performance. the lie he's talking about is the story you tell yourself about what you did and why. most designers are very good at that story. they can justify every choice with reasoning. but the reasoning often comes after the feeling, not before.`,question:`when you're in the first moments of a new piece of work, what is actually happening before you think about it?`,connects:[19,45]},
+{id:17,author:`Ray Bradbury`,source:null,quote:`The intellect is a great danger to creativity because you begin to rationalize and make up reasons for things instead of staying with your own basic truth — who you are, what you are, what you want to be. I've had a sign over my typewriter for 25 years now which reads: 'Don't think.' You must never think at the typewriter. You must feel. Your intellect is always buried in that feeling anyway.`,territory:`Process`,notes:`bradbury had a sign over his typewriter for 25 years that said don't think. that's the whole thing. the moment you start explaining to yourself why you're making a decision, you've left the work and entered performance. the lie he's talking about is the story you tell yourself about what you did and why. most designers are very good at that story. they can justify every choice with reasoning. but the reasoning often comes after the feeling, not before.`,question:`when you're in the first moments of a new piece of work, what is actually happening before you think about it?`,connects:[19,45]},
+{id:18,author:null,source:null,quote:`Forcing something to be big makes it small.`,territory:`Process`,notes:`just put this in the room and let people sit with it. no setup, no question, just the sentence. give it ten seconds. then ask who has felt this. because everyone has. the project you poured everything into that died under the weight of its own ambition. the campaign that was supposed to be iconic and became generic because you tried too hard. the logo that started bold and got refined into nothing. the forcing is the problem. bigness has to be found not manufactured.`,question:`tell me about something you tried to make big and it got smaller the harder you pushed.`,connects:[52,56]},
+{id:19,author:`Buckminster Fuller`,source:null,quote:`When I am working on a problem I never think about beauty. I think only how to solve the problem. But when I have finished, if the solution is not beautiful, I know it is wrong.`,territory:`Process`,notes:`fuller is not talking about pretty. he's talking about rightness. when a solution is truly correct, it has a kind of elegance, a kind of inevitability. you look at it and feel that it could not have been otherwise. that feeling is beauty in the deepest sense. this is incredibly useful for designers because it gives you a non-subjective check. not does it look good. does it feel right. is there a sense that this is the only possible answer. and if not, keep going.`,question:`have you ever known a piece of work was wrong before you could explain why? what did that feel like?`,connects:[16,17,57]},
+{id:20,author:`Joyce / Mayer`,source:null,quote:`Researchers found that when you put up a fence around a playground, children will use the entire space — they'll feel safe to play all the way to the edges. But if those walls are removed, creating a wide-open playground, the space the children choose to play in contracts: they stay toward the middle and they stick to each other, because that's what feels safe. When there are no clear limits in the brief itself, we aren't sure what boundaries to explore and push against. In the absence of explicit constraints, the unconstrained teams created more conflict, stemming from all the different unarticulated assumptions and implicit constraints that team members created in their own heads, as if to fill the void.`,territory:`Process`,notes:`this is one of the most practically useful ideas in the whole booklet. without constraints we don't become freer, we become more anxious and more conservative. we fill the void with implicit rules that are often more limiting than explicit ones. the fenced playground is a gift. it says here is where you can go and everything inside is yours. the unconstrained brief sounds like freedom but it often produces conflict and mediocrity.`,question:`what is the tightest brief you've ever worked within, and did it take you somewhere you couldn't have found with freedom?`,connects:[11,9]},
+{id:21,author:`Heather Havrilesky`,source:null,quote:`People don't need you to be better than you really are. They'll take you exactly as you are right now. Your job is to get out of your own way, to stop trying to seem better and rediscover your curiosity instead, to stop grinding your gears and throwing off sparks and second-guessing everything you do while judging the way everyone else does everything, and just find new ways to delight yourself.`,territory:`Process`,notes:`the delight is the signal. when you're genuinely delighted by what you're doing the work changes. when you're performing your identity as a creative person the work stays safe. stop trying to seem better. stop performing the identity. get out of your own way. find new ways to delight yourself.`,question:`what is the identity you perform when you work, and what would you make if you took it off completely?`,connects:[43,2]},
+{id:22,author:`Eliel Saarinen`,source:null,quote:`Always design a thing by considering it in its next larger context: a chair in a room, a room in a house, a house in an environment, an environment in a city plan.`,territory:`Process`,notes:null,question:null,connects:[]},
+{id:23,author:null,source:null,quote:`Consider everything an experiment.`,territory:`Process`,notes:null,question:null,connects:[11]},
+{id:24,author:null,source:null,quote:`All of the best things in life require a degree of embarrassment, or at least the possibility of it. Dancing, singing, sharing art, cooking food, having sex, holding hands; there is risk in it all. You could burn dinner or sing off key; no act of self expression or love is exempt from this danger.`,territory:`Process`,notes:`nobody answers this abstractly. the question forces a specific memory. a specific thing they made and showed and felt exposed by. that story is what i want. the embarrassment is actually the signal that something real was in it. if a piece of work carries zero risk of embarrassment it's probably not saying anything true about the person who made it. the portfolio work that everyone is proud of is often the safest work.`,question:`what is the last thing you made where you almost didn't show it, and what made you show it anyway?`,connects:[55,57]},
+{id:25,author:`Base Design`,source:null,quote:`The best ideas are born in chaos, generosity, and contradiction. Pinterest drives us in the opposite direction: we create alone, in an illusion of togetherness. We are inspired when we allow space for crit, debate, and confrontation. Pinterest will never question our choices. But our teammates will.`,territory:`Process`,notes:`this one is specifically about the culture of reference and inspiration today. pinterest, instagram, behance, they give you the feeling of connection and discovery but you're actually alone in a room collecting things that confirm what you already believe is good. real inspiration comes from confrontation. from someone questioning your choices. from contradiction. from the mess of actual collaboration.`,question:`where does your taste actually come from right now, and how much of it is actually yours versus borrowed from what the algorithm feeds you?`,connects:[47,48]},
+{id:26,author:`Julia Cameron`,source:`The Artist's Way`,quote:`Art is an image-using system. In order to create, we draw from our inner well. This inner well, an artistic reservoir, is ideally like a well-stocked trout pond. Any extended period or piece of work draws heavily on our artistic well. Overtapping the well, like overfishing the pond, leaves us with diminished resources. We fish in vain for the images we require. Our work dries up and we wonder why, "just when it was going so well." As artists, we must learn to be self-nourishing. We must become alert enough to consciously replenish our creative resources as we draw on them. I call this process filling the well.`,territory:`Process`,notes:`the frame is simple. everyone in that room has overfished their pond at some point. there was a project or a period where they gave everything and came out the other side empty. that moment of depletion is the conversation. what did it feel like. what did they do. did they know it was happening or did they only see it in hindsight. and the harder question, what are they doing right now to fill the well back up. cameron says we must learn to be self-nourishing. most creatives are not taught this.`,question:`when did your well last actually run dry, and what did you put back in?`,connects:[45,46]},
+{id:27,author:`Buckminster Fuller`,source:null,quote:`You never change things by fighting existing reality. To change something, build a new model that makes the existing model obsolete.`,territory:`Process`,notes:`this is a design philosophy as much as anything. the most powerful design moves don't argue with what came before, they render it beside the point. the iphone didn't debate with nokia. it just made a different kind of object. for designers the question is not how to improve on what came before but what new model you could build that makes the borrowing irrelevant.`,question:`what existing model in your field are you trying to beat, when you could be building the thing that makes it obsolete?`,connects:[57,10]},
+{id:28,author:`Barbara G. Myerhoff`,source:`Remembered Lives`,quote:`The most salient characteristic of ritual is its function as a frame. It is a deliberate and artificial demarcation. In ritual, a bit of behavior or interaction, an aspect of social life, a moment in time is selected, stopped, remarked upon.`,territory:`Ritual`,notes:`there are a few things happening in this cluster worth separating. first, ritual vs habit vs routine. most people call their routines rituals but they're not. a ritual requires symbol, intent, ceremony, awareness, meaning. it has to mean something. second, the levinovitz classroom story is the most practical version of this. he never takes his phone out in class not because he disciplines himself but because it would be ritually inappropriate. he has given the space a sacredness that makes the behavior automatic.`,question:`what is the ritual that marks the beginning of real work for you, not the habit but the thing that actually carries meaning?`,connects:[35,46]},
+{id:29,author:`Byung-Chul Han`,source:`The Disappearance of Rituals`,quote:`Rituals configure essential transitions in life. They are forms of closure. Without them, we would move from one phase to another without a solution of continuity. They articulate and even narrate space and time. They allow a deep experience of order. They are thresholds, thresholds are time-consuming transitions. Without the fantasy of the threshold, without the magic of the threshold, only the hell of the same remains.`,territory:`Ritual`,notes:`han's point about ritual configuring transitions. without rituals we move between phases of life without experiencing the transition. we just blur from one thing to the next. ritual creates the threshold. the before and the after. what are the thresholds in their creative practice.`,question:`what is the ritual that marks the beginning of real work for you, not the habit but the thing that actually carries meaning?`,connects:[35,46]},
+{id:30,author:null,source:null,quote:`Ritual is NOT habit or Routine. Repeated Actions + Symbol, Intent, Ceremony, Awareness, Meaning = RITUAL`,territory:`Ritual`,notes:`most people call their routines rituals but they're not. a ritual requires symbol, intent, ceremony, awareness, meaning. it has to mean something.`,question:`what is the ritual that marks the beginning of real work for you, not the habit but the thing that actually carries meaning?`,connects:[35,46]},
+{id:31,author:`Byung-Chul Han`,source:`The Disappearance of Rituals`,quote:`It is no coincidence that the word "religion" comes from relegare, to focus the attention. All religious praxis is an exercise of attention. The temple is a place of deep attention. The repetitions make the attention stabilize and deepen. Repetition is the essential feature of rituals. It is distinguished from the routine by its ability to generate intensity.`,territory:`Ritual`,notes:`most people call their routines rituals but they're not. a ritual requires symbol, intent, ceremony, awareness, meaning. it has to mean something. second, the levinovitz classroom story is the most practical version of this. he never takes his phone out in class not because he disciplines himself but because it would be ritually inappropriate.`,question:`what is the ritual that marks the beginning of real work for you, not the habit but the thing that actually carries meaning?`,connects:[35,46]},
+{id:32,author:`Alan Jay Levinovitz`,source:null,quote:`One of the first things I transformed with Confucian ritual was my relationship to my phone. Like so many of us, I was constantly tempted to check it. While driving, while bored by a story my nine-year-old daughter was telling, while out on a hike, anywhere. I knew I shouldn't, but I did anyway, with terrible results: a near-miss of a pedestrian; a daughter who saw I wasn't paying attention; a lousy hike.\n\nAnd yet, in certain contexts, keeping my phone where it belonged was easy.`,territory:`Ritual`,notes:`the levinovitz classroom story is the most practical version of this. he never takes his phone out in class not because he disciplines himself but because it would be ritually inappropriate. he has given the space a sacredness that makes the behavior automatic. the question is what spaces in each person's life have that quality. where do they go to be most fully themselves.`,question:`what is the ritual that marks the beginning of real work for you, not the habit but the thing that actually carries meaning?`,connects:[35,46]},
+{id:33,author:`Alan Jay Levinovitz`,source:null,quote:`I have never taken it out while teaching a class and scrolled through Twitter. Why? Because doing so is ritually inappropriate, and I took that seriously.\n\nTo embrace Confucian ritual is to treat all contexts the way I treat my classroom, as sacred spaces with their own rhythms and patterns. As soon as I began treating those contexts with the reverence they deserved — as soon as I submitted to ritual — resisting the pull of my phone became effortless.`,territory:`Ritual`,notes:`the levinovitz classroom story is the most practical version of this. he never takes his phone out in class not because he disciplines himself but because it would be ritually inappropriate. he has given the space a sacredness that makes the behavior automatic.`,question:`what is the ritual that marks the beginning of real work for you, not the habit but the thing that actually carries meaning?`,connects:[35,46]},
+{id:34,author:null,source:null,quote:`This also makes me think of how you're kinda releasing something or imparting something on the wishing object when making the wish — almost like completing some kind of casual ritual so the wish might come true. And also something about how the wish needs to be carried from within to outside of the self (through breath/wind?) for it to become active.`,territory:`Ritual`,notes:null,question:null,connects:[28,35]},
+{id:35,author:null,source:null,quote:`Mindfulness is choosing whether the day will be a slow unfurling or a downward spiral. When we make enough small choices in favor of mindfulness our lives become one big ritual and the body becomes an altar. The entirety of life becomes the practice and with that comes a flexibility to adapt to each season.`,territory:`Ritual`,notes:`the question is what spaces in each person's life have that quality. where do they go to be most fully themselves.`,question:`what is the ritual that marks the beginning of real work for you, not the habit but the thing that actually carries meaning?`,connects:[28,46]},
+{id:36,author:null,source:null,quote:`We can define rituals as symbolic techniques of making oneself at home in the world. They transform being-in-the-world into a being-at-home. They turn the world into a reliable place. They are to time what a home is to space: they render time habitable. They even make it accessible, like a house. They structure time, furnish it.`,territory:`Ritual`,notes:null,question:null,connects:[28,29,37]},
+{id:37,author:null,source:null,quote:`Rituals stabilize life by structuring time.`,territory:`Ritual`,notes:null,question:null,connects:[28,29,36]},
+{id:38,author:null,source:null,quote:`A bad obsession is an act of consumption. A good obsession is an act of creation. Find something that feels selfish, but serves others, and the world is yours.`,territory:`Process`,notes:`the childhood question is perfect because nobody performs their answer. you can't make up what you were obsessed with at age eight. it's just true. and what's interesting is how often that early obsession is still in the work, just translated. a kid obsessed with lego is an adult obsessed with systems and assembly. a kid obsessed with drawing maps is an adult obsessed with spatial relationships. the obsession doesn't change, it just finds a new form.`,question:`what were you obsessed with as a child, and can you trace a line from that obsession to what you make now?`,connects:[43,53]},
+{id:39,author:`Octavia Butler`,source:null,quote:`An obsession, according to my old Random House dictionary, is "the domination of one's thoughts or feelings by a persistent idea, image, desire, etc." Obsession can be a useful tool if it's positive obsession. Using it is like aiming carefully in archery.\n\nI took archery in high school because it wasn't a team sport. In archery you did well or badly according to your own efforts. No one else to blame. I learned to aim high. Aim above the target. Aim just there! Relax. Let go. If you aimed right, you hit the bull's-eye. I saw positive obsession as a way of aiming yourself, your life, at your chosen target. Decide what you want. Aim high. Go for it.`,territory:`Process`,notes:`the childhood question is perfect because nobody performs their answer. you can't make up what you were obsessed with at age eight. it's just true. and what's interesting is how often that early obsession is still in the work, just translated. a kid obsessed with lego is an adult obsessed with systems and assembly. a kid obsessed with drawing maps is an adult obsessed with spatial relationships. the obsession doesn't change, it just finds a new form.`,question:`what were you obsessed with as a child, and can you trace a line from that obsession to what you make now?`,connects:[43,53]},
+{id:40,author:null,source:null,quote:`The word obsession, like the word possession, has its root in histories of war. The Latin obsessio and possessio were two stages of besieging a city. To obsess the city is to begin to have a stronghold by surrounding it but not to have taken over its center, whereas possessing the city is to have entered and conquered the citadel.`,territory:`Process`,notes:`the obsession doesn't change, it just finds a new form. the question is whether they can still feel it.`,question:`what were you obsessed with as a child, and can you trace a line from that obsession to what you make now?`,connects:[43,53]},
+{id:41,author:`James Baldwin`,source:null,quote:`You read something which you thought only happened to you, and you discover that it happened 100 years ago to Dostoyevsky. This is a very great liberation for the suffering, struggling person, who always thinks that he is alone. This is why art is important. Art would not be important if life were not important, and life is important.`,territory:`Legacy`,notes:`this is the deepest argument for art in the whole booklet. not that art is beautiful. not that it's useful. but that it collapses time and tells you that you are not alone. the thing you thought was uniquely yours, your private shame or grief or confusion, existed in someone else 100 years ago. art is the proof. and the implication for the room is this, the work that lasts is the work that tells someone they are not alone. the more specific and honest and personal the work, the more it does this.`,question:`what is the work — a book, a film, an object, a piece of music — that told you you were not alone in something you thought was only yours?`,connects:[4,57]},
+{id:42,author:`Robert Fritz`,source:null,quote:`What motivates a creator? The desire for the creation to exist. A creator creates in order to bring the creation into being. Not for the praise, not for the "return on investment," not for what it may say about you, but for its own sake.\n\nPoet Robert Frost captured the spirit of the orientation of the creative when he said: "All the great things are done for their own sake."`,territory:`Legacy`,notes:`frost's line, all the great things are done for their own sake, is one of the most useful tests i know for whether something is worth making. if the primary motivation is the applause or the fee or the recognition then you're in reactive-responsive mode not creative mode. the work will feel different. it will be shaped by what you imagine the response will be rather than by what the thing itself needs. the question for the room is honest, what are you actually motivated by right now? not what sounds good. what is actually driving you?`,question:`what are you making right now that you would make even if you knew no one would ever see it or pay you for it?`,connects:[2,55]},
+{id:43,author:null,source:null,quote:`You have to do the thing you actually enjoy doing, not the thing you find conceptually exciting. You have to date the person you actually like, not the ideal of perfection you fetishize in your mind. And you have to have enough self-knowledge to know what you enjoy.`,territory:`Legacy`,notes:`the distinction between enjoying and finding conceptually exciting is one of the most useful things in here for a room of designers. because design culture is full of things that are conceptually exciting. brutalism, systems thinking, biomimicry, speculative design, whatever the current thing is. you can find all of it interesting without actually enjoying the practice of doing it. the people who last in creative work are usually doing, in some form, what they would have done anyway at age nine.`,question:`what did you do for hours as a child that nobody had to ask you to do, and is that thing still anywhere in your work?`,connects:[38,21]},
+{id:44,author:null,source:`Chia's Blog`,quote:`Creativity is then better thought of as an agent of desire: what do you long to create and have the power to create, and what is something that you can create? These should be your guiding questions. We live in the age where life's biggest uncertainty is not how we can make something, but should — and for all the limited "shoulds" we have — create something that matters to you.`,territory:`Legacy`,notes:`this is the one i want to ask directly, not as a conversation opener but at a specific moment when the room has warmed up. go around the table. everyone answers. no skipping. the gap between what they long to make and what they're actually making is where everything interesting lives. some people will give the same answer for both and that's beautiful. most people will give different answers and that gap is the whole conversation.`,question:`what do you long to make, that you haven't let yourself make yet?`,connects:[56,4]},
+{id:45,author:null,source:null,quote:`In my experience, the process of creation is both the act of paying exquisite attention to the world outside of you, and that internal process of tending to your inner world, planting beautiful things, one seed at a time — until one day, you'll look inside yourself and see that you've created your own kingdom, your own refuge, your infinite pool of strength — such that no matter where you are, no matter what happens in the world outside of you, your relationship to your creative instinct will be the one thing that will always hold you, and make this one life feel more meaningful, more beautiful, and more worth living.`,territory:`Legacy`,notes:`these two together are about the life that makes the work possible. not the process in the studio but the life outside it. winterson says she doesn't write every day. she reads every day, thinks every day, works in the garden every day. the garden is not recreation. it's part of the work. the silence before the central image comes is not procrastination. it's the incubation. most designers i know would feel guilty about this. they've been taught that if you're not producing you're not working.`,question:`what does your life look like in the hours when you are not making, and is it actually feeding what you make?`,connects:[26,8]},
+{id:46,author:`Jeanette Winterson`,source:null,quote:`My work is rooted in silence. It grows out of deep beds of contemplation, where words, which are living things, can form and re-form into new wholes. What is visible, the finished books, are underpinned by the fertility of uncounted hours. A writer has no use for the clock. A writer lives in an infinity of days, time without end, ploughed under.\n\nIt is sometimes necessary to be silent for months before the central image of a book can occur. I do not write every day, I read every day, think every day, work in the garden every day, and recognise in nature the same slow complicity.`,territory:`Legacy`,notes:`these two together are about the life that makes the work possible. not the process in the studio but the life outside it. winterson says she doesn't write every day. she reads every day, thinks every day, works in the garden every day. the garden is not recreation. it's part of the work. the silence before the central image comes is not procrastination. it's the incubation.`,question:`what does your life look like in the hours when you are not making, and is it actually feeding what you make?`,connects:[26,8]},
+{id:47,author:`Adrienne Maree Brown`,source:null,quote:`We're never actually doing something on our own. I definitely have that desire to go off and be like, "Okay, now I'm just doing my own thing." But that's never actually the truth. I'm doing a thing in relation to a long lineage of people who've done this, and hopefully ahead of people who will do this. Even if it feels like breaking new territory or ground, it's only because of the spaces and people that you are in relationship with in this particular moment.`,territory:`Legacy`,notes:`this one needs to go slow in the room. it's asking something uncomfortable which is, who are you indebted to? not in a credit-giving way but in a real way. whose work made your work possible. not the influences you mention in interviews but the actual lineage. and then the forward version, who are you making things for that doesn't exist yet. who is the younger person who will look at what you made the way you looked at the thing that formed you.`,question:`whose work made your work possible, and who do you imagine looking at what you're making right now the way you looked at theirs?`,connects:[1,41]},
+{id:48,author:`Stanislaw Lem`,source:null,quote:`The "well-informed" think they know something about matters that the experts are reluctant even to speak of. Information at second hand always gives an impression of tidiness, in contrast with the data at the scientist's disposal, full of gaps and uncertainties.`,territory:`Legacy`,notes:`for designers this is maybe the sharpest idea in the booklet. design culture runs on second-hand information. a reference seen in a mood board from someone who saw it on pinterest who saved it from a magazine article about a building they never visited. the visual language travels so far from its source that by the time it reaches your work it carries none of the original meaning. just the aesthetic surface. lem is saying the person with the tidy version is often the most confident one in the room because they have no gaps to make them uncertain.`,question:`what is the influence or reference in your work that you carry most confidently, and have you actually gotten close enough to it to see the mess underneath?`,connects:[25,57]},
+{id:49,author:`Pina Bausch`,source:null,quote:`I'm not so interested in how they move as in what moves them.`,territory:`Legacy`,notes:`bausch was looking for the thing underneath the technique. the emotion that makes the technique matter. for dancers, for designers, for anyone making anything, the how is learnable. the what moves them is not. it's the specific, personal, sometimes irrational thing that gives the technique a reason to exist. and the room will feel this. everyone there is technically skilled. that's why they were invited. what separates the work that stays from the work that doesn't is whether the thing underneath the technique is real.`,question:`what moves you? not as a designer. as a person. what actually moves you?`,connects:[16,17,12]},
+{id:50,author:`Adam Phillips`,source:null,quote:`If the art legitimates cruelty, I think the art is not worth having. People should be doing everything they can to be as kind as possible and to enjoy each other's company. Any art, any anything, that helps us do that is worth having. But if it doesn't, it isn't.`,territory:`Legacy`,notes:`this is a genuinely controversial position and i love it for the room. phillips is arguing against the romantic myth of the difficult genius whose personal failures are excused by the greatness of the work. he's saying no. if the life enables the art but the art enables cruelty or models a way of being that is harmful, it's not worth having. for designers the question of what your work legitimates, what it makes normal, what it makes possible, is a real one.`,question:`what does your work make possible for the people who use it, and are you comfortable with that?`,connects:[10,12]},
+{id:51,author:null,source:null,quote:`My favorite form of intimacy has always been asking questions, not to pry, but to understand the architecture of someone's inner world. The way they think. The way they feel. The way their past still echoes in their present. There's a depth in people that never shows unless someone asks the kind of questions that require honesty instead of performance. What shaped you. What steadied you. What you learned the hard way. What you still carry even when you pretend you don't.`,territory:`Legacy`,notes:`this is my note to myself. the whole philosophy of the evening is in here. i don't ask these questions directly. i create the conditions where people answer them without being asked. the passage and the right silence are the conditions. my job is to make honesty feel safe enough. not to extract it. it comes when the room trusts that what's said here stays here and that no one is performing for anyone else.`,question:null,connects:[]},
+{id:52,author:`Aldous Huxley`,source:`Island`,quote:`It's dark because you are trying too hard. Lightly child, lightly. Learn to do everything lightly. Think lightly, act lightly, feel lightly. Yes, feel lightly even though you're feeling deeply.\n\nJust lightly let things happen and lightly cope with them. Lightly, lightly — It's the best advice ever given me. Throw away your baggage and go forward.\n\nThere are quicksands all about you, sucking at your feet, trying to suck you down into fear and self-pity and despair. That's why you must walk so lightly.`,territory:`Legacy`,notes:`huxley is not saying feel less. he's saying carry it differently. there's a way of holding deep feeling that is heavy and effortful and a way of holding it that is light and open. the second kind is harder to achieve but produces better work. the designer who is too precious about what they're making, who holds it too tight, often crushes it. the one who holds it lightly, who can let a direction go and find the next one, who doesn't need a piece to be the one, that person tends to make more interesting things over time.`,question:`where in your work are you holding on too tight, and what would it free up if you loosened your grip?`,connects:[18,39]},
+{id:53,author:null,source:null,quote:`Don't do it for them. Do it for you. Everything I do is for the 17-year-old version of myself.`,territory:`Legacy`,notes:`seventeen is a specific age. old enough to have formed a point of view, young enough to not have been fully shaped by what the world asks of you. the 17 year old version of you had desires that were not yet filtered through practicality or reputation or what the market wanted. what did that person want? and the harder question, how far have you traveled from that? some distance is fine. you've learned things. but if the gap is so large that the 17 year old version of you would not recognize anything in what you're making now, that's worth sitting with.`,question:`what did the 17 year old version of you want to make, and how much of that is still alive in what you're doing now?`,connects:[43,2]},
+{id:54,author:`Joni Mitchell`,source:null,quote:`When the world becomes a massive mess with nobody at the helm, it's time for artists to make their mark.`,territory:`Legacy`,notes:`mitchell is not talking about being difficult for its own sake. she's talking about protection. the considerations of a corporation have nothing to do with art or music. the moment you let those considerations in, the work changes. it becomes about what's wanted not what's true. the question for the room is where is the line. most of them are working within systems that ask for cooperation. clients, briefs, teams, budgets. you can't refuse everything. but there must be a thing, one thing at the center, that you protect absolutely.`,question:`what is the one thing at the center of your work that you refuse to compromise on, and can you actually name it?`,connects:[57,10]},
+{id:55,author:`Joni Mitchell`,source:null,quote:`I heard someone from the music business saying they are no longer looking for talent, they want people with a certain look and a willingness to cooperate. I thought, that's interesting, because I believe a total unwillingness to cooperate is what is necessary to be an artist — not for perverse reasons, but to protect your vision. The considerations of a corporation, especially now, have nothing to do with art or music.`,territory:`Legacy`,notes:`mitchell is not talking about being difficult for its own sake. she's talking about protection. the considerations of a corporation have nothing to do with art or music. the moment you let those considerations in, the work changes. it becomes about what's wanted not what's true. the question for the room is where is the line. most of them are working within systems that ask for cooperation. clients, briefs, teams, budgets. you can't refuse everything. but there must be a thing, one thing at the center, that you protect absolutely.`,question:`what is the one thing at the center of your work that you refuse to compromise on, and can you actually name it?`,connects:[57,10]},
+{id:56,author:null,source:null,quote:`Most men think they are simply here on earth to kill time — and it's killing them. But the truth is precisely the opposite. The secret longing of your heart, whether it's to build a boat and sail it, to write a symphony and play it, to plant a field and care for it — those are the things you were made to do. That's what you're here for. Explore, build, conquer — you don't have to tell a boy to do those things for the simple reason that it is his purpose. But it's going to take risk, and danger, and there's the catch. Are we willing to live with the level of risk God invites us to? Something inside us hesitates.`,territory:`Legacy`,notes:null,question:null,connects:[18,44]},
+{id:57,author:`Pico della Mirandola`,source:`Oration on the Dignity of Man, 1486`,quote:`Pico della Mirandola called it dignitas hominis, the dignity of man. But what he meant was something more radical than dignity in the moral sense. He meant the singular human capacity to be self-authored. In his 1486 Oration on the Dignity of Man, he imagined God speaking to Adam: "We have made you neither of heavenly nor of earthly stuff... so that you may shape yourself into whatever form you prefer." Every other creature, Pico argued, is fixed. The oak is an oak. The lion is a lion. Only the human being is unfinished by design.\n\nThis is the philosophical root of something designers, artists, and makers feel but rarely name. The difference between work that recombines and work that originates. Between craft that borrows a language and craft that invents one. The first is competent. The second is alive.\n\nIt is not about rejecting influence. Every maker is downstream of something. It is about the location of authority. Who is the final court? If the answer is the market, the trend, the algorithm, the brief as given, the work will be skilled but hollow. If the answer is something inside, some private standard that cannot be fully explained, only felt, the work carries weight.\n\nPico's insight is that this is not arrogance. It is the specific dignity available to us. To refuse it, to make yourself entirely from the outside in, assembling only what already exists, is to waste the one thing that is actually yours.\n\nThe authentic work is not the most original-looking work. It is the work where you can feel that someone was present when it was made.`,territory:`Legacy`,notes:`this is the closing passage. read it aloud near the end of the evening, when the room has already been honest for two hours and the temperature is right. it will land completely differently then than it would at the start. the key line is the last one. the authentic work is not the most original-looking work. it is the work where you can feel that someone was present when it was made. that's the whole thing. that's what we've been circling all evening.`,question:`what would you have to be more honest about in your work for it to actually last?`,connects:[]}
+];
+
+const idToIdx = {};
+PASSAGES.forEach((p,i) => idToIdx[p.id] = i);
+
+const edgeSet = new Set();
+PASSAGES.forEach(p => {
+  p.connects.forEach(c => {
+    const k = `${Math.min(p.id,c)}-${Math.max(p.id,c)}`;
+    edgeSet.add(k);
+  });
+});
+const EDGES = [...edgeSet].map(k => {
+  const [a,b] = k.split('-').map(Number);
+  return [idToIdx[a], idToIdx[b]];
+});
+
+const N = PASSAGES.length;
+const pinnedIdx = idToIdx[57]; // pinned during settling, released after
+
+// ── SCENE ───────────────────────────────────────────────────────────────────
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.setClearColor(0xf4edd8,1);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,1000);
+camera.position.set(0,0,120);
+
+// store initial overview so we can fly back to it on panel close
+const OVERVIEW_POS = camera.position.clone();
+const OVERVIEW_TGT = new THREE.Vector3(0,0,0);
+
+const controls = new OrbitControls(camera,renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.04;
+controls.rotateSpeed = 0.6;
+controls.zoomSpeed = 0.5;
+controls.zoomToCursor = true;
+controls.minDistance = 1.5;
+controls.maxDistance = 140;
+
+// ── GLOW TEXTURE ────────────────────────────────────────────────────────────
+function makeGlowTex() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,    'rgba(240,160,20,0.70)');
+  g.addColorStop(0.25, 'rgba(210,120,12,0.32)');
+  g.addColorStop(0.58, 'rgba(180, 90, 6,0.10)');
+  g.addColorStop(1,    'rgba(150, 65, 0, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,128,128);
+  return new THREE.CanvasTexture(c);
+}
+const GLOW_TEX = makeGlowTex();
+
+// ── FORCE SIMULATION ────────────────────────────────────────────────────────
+const positions = PASSAGES.map((p) => {
+  if (p.id === 57) return new THREE.Vector3(0,0,0);
+  const th = Math.random()*Math.PI*2;
+  const ph = Math.acos(2*Math.random()-1);
+  const r  = 14 + Math.random()*8;
+  return new THREE.Vector3(r*Math.sin(ph)*Math.cos(th), r*Math.sin(ph)*Math.sin(th), r*Math.cos(ph));
+});
+const velocities = PASSAGES.map(() => new THREE.Vector3());
+
+const REP=480, SPR_K=0.022, SPR_L=8.5, GRAV=0.006, DAMP=0.80;
+let simIter = 0;
+const MAX_ITER = 420;
+
+// per-node life: unique phase + frequency so each node drifts independently
+const nodePhase = PASSAGES.map(() => Math.random() * Math.PI * 2);
+const nodeFreqX  = PASSAGES.map(() => 0.18 + Math.random() * 0.18);
+const nodeFreqY  = PASSAGES.map(() => 0.14 + Math.random() * 0.16);
+const nodeFreqZ  = PASSAGES.map(() => 0.10 + Math.random() * 0.12);
+const nodeAmp   = PASSAGES.map((_,i) => i===pinnedIdx ? 0 : 0.005 + Math.random()*0.006);
+
+function simStep(steps) {
+  for (let s=0;s<steps;s++) {
+    const alive = simIter >= MAX_ITER;
+    const cool  = alive ? 0.05 : Math.max(0.05, 1 - simIter/MAX_ITER);
+    const t     = performance.now() * 0.001;
+    // repulsion — pin57 skipped as source only during settling
+    for (let i=0;i<N;i++) {
+      if (i===draggedNodeIdx) continue;
+      if (!alive && i===pinnedIdx) continue;
+      for (let j=i+1;j<N;j++) {
+        const dx=positions[i].x-positions[j].x, dy=positions[i].y-positions[j].y, dz=positions[i].z-positions[j].z;
+        const d2=Math.max(dx*dx+dy*dy+dz*dz,0.5), d=Math.sqrt(d2);
+        const f=(REP/d2)*cool, nx=dx/d, ny=dy/d, nz=dz/d;
+        velocities[i].x+=nx*f; velocities[i].y+=ny*f; velocities[i].z+=nz*f;
+        if (j!==draggedNodeIdx && (alive||j!==pinnedIdx)){velocities[j].x-=nx*f;velocities[j].y-=ny*f;velocities[j].z-=nz*f;}
+      }
+    }
+    // springs
+    for (let e=0;e<EDGES.length;e++) {
+      const [iA,iB]=EDGES[e];
+      const dx=positions[iB].x-positions[iA].x, dy=positions[iB].y-positions[iA].y, dz=positions[iB].z-positions[iA].z;
+      const d=Math.max(Math.sqrt(dx*dx+dy*dy+dz*dz),0.1);
+      const f=(d-SPR_L)*SPR_K*cool, nx=dx/d, ny=dy/d, nz=dz/d;
+      if (iA!==draggedNodeIdx&&(alive||iA!==pinnedIdx)){velocities[iA].x+=nx*f;velocities[iA].y+=ny*f;velocities[iA].z+=nz*f;}
+      if (iB!==draggedNodeIdx&&(alive||iB!==pinnedIdx)){velocities[iB].x-=nx*f;velocities[iB].y-=ny*f;velocities[iB].z-=nz*f;}
+    }
+    // gravity — node57 gets 6× pull in alive mode so it stays near centre
+    for (let i=0;i<N;i++) {
+      if (i===draggedNodeIdx||i===selectedIdx) continue;
+      if (!alive && i===pinnedIdx) continue;
+      const g = (alive && i===pinnedIdx) ? GRAV*6 : GRAV;
+      velocities[i].x-=positions[i].x*g; velocities[i].y-=positions[i].y*g; velocities[i].z-=positions[i].z*g;
+    }
+    // organic life drift — after settle, node57 drifts gently too
+    if (alive) {
+      for (let i=0;i<N;i++) {
+        if (i===selectedIdx||i===draggedNodeIdx) continue;
+        const ph=nodePhase[i], amp=nodeAmp[i];
+        velocities[i].x += Math.sin(t*nodeFreqX[i]+ph)*amp;
+        velocities[i].y += Math.cos(t*nodeFreqY[i]+ph*1.6)*amp;
+        velocities[i].z += Math.sin(t*nodeFreqZ[i]+ph*0.8)*amp*0.5;
+      }
+    }
+    // integrate — node57 stays frozen during settling, free after
+    for (let i=0;i<N;i++) {
+      if (i===draggedNodeIdx||i===selectedIdx) continue;
+      if (!alive && i===pinnedIdx) continue;
+      velocities[i].multiplyScalar(DAMP);
+      positions[i].x+=velocities[i].x; positions[i].y+=velocities[i].y; positions[i].z+=velocities[i].z;
+    }
+    simIter++;
+  }
+}
+
+// ── DEGREES ─────────────────────────────────────────────────────────────────
+const degree = new Array(N).fill(0);
+EDGES.forEach(([a,b]) => { degree[a]++; degree[b]++; });
+const maxDeg = Math.max(...degree);
+
+// ── MESHES: core sphere + glow sprite per node ───────────────────────────────
+const nodeMeshes   = [];
+const glowSprites  = [];
+const coreMats     = [];
+const glowMats     = [];
+const glowBaseScl  = [];
+const glowBaseOpa  = [];
+
+PASSAGES.forEach((p,i) => {
+  const r  = p.id===57 ? 0.65 : 0.18 + (degree[i]/maxDeg)*0.22;
+  const bs = p.id===57 ? 9.0  : 2.0  + (degree[i]/maxDeg)*2.5;
+  const bo = p.id===57 ? 1.0  : 0.38 + (degree[i]/maxDeg)*0.28;
+  glowBaseScl.push(bs);
+  glowBaseOpa.push(bo);
+
+  const geo  = new THREE.SphereGeometry(r,16,12);
+  const mat  = new THREE.MeshBasicMaterial({color: p.id===57 ? 0xf0a020 : 0xb86820,transparent:true,opacity:1});
+  const mesh = new THREE.Mesh(geo,mat);
+  mesh.position.copy(positions[i]);
+  mesh.userData.idx = i;
+  scene.add(mesh);
+  nodeMeshes.push(mesh);
+  coreMats.push(mat);
+
+  const gmat   = new THREE.SpriteMaterial({map:GLOW_TEX,transparent:true,opacity:bo,depthWrite:false});
+  const sprite = new THREE.Sprite(gmat);
+  sprite.scale.setScalar(bs);
+  sprite.position.copy(positions[i]);
+  scene.add(sprite);
+  glowSprites.push(sprite);
+  glowMats.push(gmat);
+});
+
+// ── EDGE LINES ──────────────────────────────────────────────────────────────
+const edgeLines = EDGES.map(([iA,iB]) => {
+  const pts = [positions[iA].clone(), positions[iB].clone()];
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  const mat = new THREE.LineBasicMaterial({color:0x4a2808,transparent:true,opacity:0.38});
+  const line = new THREE.Line(geo,mat);
+  scene.add(line);
+  return {line,mat,iA,iB,tA:PASSAGES[iA].territory,tB:PASSAGES[iB].territory};
+});
+
+// ── FILTER ──────────────────────────────────────────────────────────────────
+let activeTerritory = null;
+const nodeZcur = new Float32Array(N);
+const nodeZtgt = new Float32Array(N);
+const nodeOcur = new Float32Array(N).fill(1);
+const nodeOtgt = new Float32Array(N).fill(1);
+const nodeGcur = new Float32Array(N).fill(1);
+const nodeGtgt = new Float32Array(N).fill(1);
+const edgeOcur = new Float32Array(EDGES.length).fill(0);
+const edgeOtgt = new Float32Array(EDGES.length).fill(0);
+
+// ── BURST REVEAL: only the central node visible at start ────────────────────
+for (let i=0;i<N;i++) {
+  if (i!==pinnedIdx) { nodeOtgt[i]=0; nodeOcur[i]=0; nodeGtgt[i]=0; nodeGcur[i]=0; }
+}
+
+function setFilter(t) {
+  if (activeTerritory === t) {
+    activeTerritory = null;
+    document.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
+    nodeZtgt.fill(0); nodeOtgt.fill(1); nodeGtgt.fill(1);
+    edgeOtgt.fill(0.38);
+  } else {
+    activeTerritory = t;
+    document.querySelectorAll('.tb').forEach(b => b.classList.toggle('active', b.dataset.t===t));
+    PASSAGES.forEach((p,i) => {
+      if (p.territory===t) { nodeZtgt[i]=3;   nodeOtgt[i]=1;    nodeGtgt[i]=1.5; }
+      else                  { nodeZtgt[i]=-16; nodeOtgt[i]=0.04; nodeGtgt[i]=0;   }
+    });
+    edgeLines.forEach(({tA,tB},i) => {
+      const aIn=tA===t, bIn=tB===t;
+      if (aIn&&bIn)    edgeOtgt[i]=0.72;
+      else if(aIn||bIn)edgeOtgt[i]=0.18;
+      else             edgeOtgt[i]=0.01;
+    });
+  }
+}
+// ── LEFT PANEL ───────────────────────────────────────────────────────────────
+const leftPanel = document.getElementById('leftPanel');
+const lpbody    = document.getElementById('lpbody');
+
+function openLeftPanel(t) {
+  const list = PASSAGES.filter(p => p.territory === t);
+  lpbody.innerHTML = `
+    <div class="lp-terr">${t}</div>
+    ${list.map((p,i) => `
+      <button class="lp-item" data-idx="${idToIdx[p.id]}">
+        <span class="lp-num">${String(i+1).padStart(2,'0')}</span>
+        <span class="lp-info">
+          ${p.author ? `<span class="lp-author">${p.author}</span>` : ''}
+          <span class="lp-snip">${p.quote.replace(/\n/g,' ').slice(0,72)}…</span>
+        </span>
+      </button>`).join('')}
+  `;
+  lpbody.querySelectorAll('.lp-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.idx);
+      focusNode(idx); openPanel(idx);
+    });
+  });
+  leftPanel.classList.add('open');
+}
+
+function closeLeftPanel() { leftPanel.classList.remove('open'); }
+document.getElementById('lpclose').addEventListener('click', closeLeftPanel);
+
+// single click → graph filter   double click → left passage list
+document.querySelectorAll('.tb').forEach(btn => {
+  let timer = null;
+  btn.addEventListener('click', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => setFilter(btn.dataset.t), 220);
+  });
+  btn.addEventListener('dblclick', () => {
+    clearTimeout(timer);
+    setFilter(btn.dataset.t);
+    openLeftPanel(btn.dataset.t);
+  });
+});
+
+// ── PANEL ───────────────────────────────────────────────────────────────────
+const panel = document.getElementById('panel');
+const pbody = document.getElementById('pbody');
+let selectedIdx = -1;
+
+// ── BURST STATE ──────────────────────────────────────────────────────────────
+let graphRevealed = false;
+let burstAnim     = false;
+let burstTargetPos = [];
+let burstSpeedMul  = [];
+let burstStartTime = 0;
+const BURST_DUR    = 1100;
+const _burstZero   = new THREE.Vector3();
+
+// Hide chrome UI until graph is revealed
+const _uiIds = ['wordmark','tmenu','swrap','zoom','resetBtn','gestureBtn'];
+_uiIds.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) { el.style.opacity='0'; el.style.transition='opacity 1.1s ease'; el.style.pointerEvents='none'; }
+});
+
+function openPanel(idx) {
+  selectedIdx = idx;
+  velocities[idx].set(0,0,0);
+  const p = PASSAGES[idx];
+  const credit = [p.author,p.source].filter(Boolean).join(' — ');
+  pbody.innerHTML = `
+    <div class="p-rule"></div>
+    <div class="p-num">${String(p.id).padStart(2,'0')}</div>
+    ${credit ? `<div class="p-author">${credit}</div>` : ''}
+    <div class="p-terr">${p.territory}</div>
+    <div class="p-quote">${p.quote.replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>')}</div>
+    ${p.notes   ? `<div class="p-notes">${p.notes}</div>` : ''}
+    ${p.question? `<div class="p-q">${p.question}</div>` : ''}
+    ${p.connects.length ? `
+      <div class="p-cl">Connected passages</div>
+      <div class="p-tags">${p.connects.map(c=>`<button class="ctag" data-id="${c}">${String(c).padStart(2,'0')}</button>`).join('')}</div>
+    ` : ''}
+  `;
+  pbody.querySelectorAll('.ctag').forEach(tag => {
+    tag.addEventListener('click',()=>{
+      const i2 = idToIdx[parseInt(tag.dataset.id)];
+      if (i2!==undefined) { openPanel(i2); focusNode(i2); }
+    });
+  });
+  panel.classList.add('open');
+}
+
+function closePanel() {
+  panel.classList.remove('open');
+  selectedIdx = -1;
+  // fly back to full-graph overview
+  camAnim = {
+    cp0: camera.position.clone(), cp1: OVERVIEW_POS.clone(),
+    ct0: controls.target.clone(), ct1: OVERVIEW_TGT.clone(),
+    t0: performance.now(), dur: 1200
+  };
+}
+document.getElementById('pclose').addEventListener('click', closePanel);
+
+// ── BURST: nodes fly out from the central node ───────────────────────────────
+function doBurst() {
+  graphRevealed = true;
+
+  // Flash the central node outward
+  nodeMeshes[pinnedIdx].scale.setScalar(4.5);
+  glowMats[pinnedIdx].opacity = 1.0;
+
+  // Capture settled positions + random per-node speed multiplier
+  burstTargetPos = positions.map(p => p.clone());
+  burstSpeedMul  = PASSAGES.map(() => 0.65 + Math.random() * 0.7);
+
+  // Collapse every other node to the origin, zero their velocity
+  for (let i=0;i<N;i++) {
+    if (i===pinnedIdx) continue;
+    positions[i].set(0,0,0);
+    velocities[i].set(0,0,0);
+    nodeOtgt[i] = 1; nodeGtgt[i] = 1;
+  }
+
+  // Edges fade in after nodes have started spreading
+  setTimeout(() => { edgeOtgt.fill(0.38); }, 500);
+
+  burstStartTime = performance.now();
+  burstAnim      = true;
+
+  // Reveal UI once burst settles
+  setTimeout(() => {
+    _uiIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.style.opacity='1'; el.style.pointerEvents=''; }
+    });
+  }, BURST_DUR + 450);
+}
+
+// ── CAMERA ANIMATION ────────────────────────────────────────────────────────
+let camAnim = null;
+let pulseIdx = -1, pulseT = 0;
+
+function focusNode(idx) {
+  const tgt = new THREE.Vector3(positions[idx].x, positions[idx].y, positions[idx].z+nodeZcur[idx]);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  camAnim = {
+    cp0: camera.position.clone(), cp1: tgt.clone().add(dir.multiplyScalar(22)),
+    ct0: controls.target.clone(), ct1: tgt.clone(),
+    t0: performance.now(), dur: 1100
+  };
+  pulseIdx = idx; pulseT = -1;
+}
+
+function easeOut3(t){ return 1-Math.pow(1-t,3); }
+
+// ── SEARCH ──────────────────────────────────────────────────────────────────
+const sinput = document.getElementById('sinput');
+sinput.addEventListener('keydown', e => {
+  if (e.key!=='Enter') return;
+  const id = parseInt(sinput.value.trim());
+  const idx = idToIdx[id];
+  sinput.value = '';
+  if (idx!==undefined){ focusNode(idx); openPanel(idx); sinput.blur(); }
+  else { sinput.classList.add('err'); setTimeout(()=>sinput.classList.remove('err'),400); }
+});
+
+// ── RAYCASTER + DRAG ────────────────────────────────────────────────────────
+const ray        = new THREE.Raycaster();
+const mouse      = new THREE.Vector2(-9,-9);
+const dragPlane  = new THREE.Plane();
+const _dragPt    = new THREE.Vector3();
+let hoveredIdx   = -1;
+let draggedNodeIdx = -1;
+let mdx=0, mdy=0, dragged=false;
+
+renderer.domElement.addEventListener('mousedown', e => {
+  mdx=e.clientX; mdy=e.clientY; dragged=false;
+  mouse.x=(e.clientX/innerWidth)*2-1;
+  mouse.y=-(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(mouse,camera);
+  const hits=ray.intersectObjects(nodeMeshes);
+  if (hits.length && graphRevealed) {
+    const idx=hits[0].object.userData.idx;
+    draggedNodeIdx=idx;
+    controls.enabled=false;
+    const camNorm=camera.position.clone().sub(controls.target).normalize();
+    dragPlane.setFromNormalAndCoplanarPoint(camNorm, nodeMeshes[idx].position);
+    velocities[idx].set(0,0,0);
+  }
+});
+
+renderer.domElement.addEventListener('mousemove', e => {
+  mouse.x=(e.clientX/innerWidth)*2-1;
+  mouse.y=-(e.clientY/innerHeight)*2+1;
+  if (Math.abs(e.clientX-mdx)>3||Math.abs(e.clientY-mdy)>3) dragged=true;
+  if (draggedNodeIdx>=0 && dragged) {
+    ray.setFromCamera(mouse,camera);
+    if (ray.ray.intersectPlane(dragPlane,_dragPt)) {
+      positions[draggedNodeIdx].set(_dragPt.x, _dragPt.y, _dragPt.z-nodeZcur[draggedNodeIdx]);
+      velocities[draggedNodeIdx].set(0,0,0);
+    }
+  }
+});
+
+renderer.domElement.addEventListener('mouseup', () => {
+  if (draggedNodeIdx>=0) { controls.enabled=true; draggedNodeIdx=-1; }
+});
+
+renderer.domElement.addEventListener('click', e => {
+  if (dragged) return;
+  ray.setFromCamera(mouse,camera);
+  const hits=ray.intersectObjects(nodeMeshes);
+  if (!graphRevealed) {
+    // Only the central node is clickable pre-burst
+    if (hits.length && hits[0].object.userData.idx===pinnedIdx) doBurst();
+    return;
+  }
+  if (hits.length){ const idx=hits[0].object.userData.idx; openPanel(idx); focusNode(idx); }
+  else closePanel();
+});
+
+// ── ANIMATION LOOP ──────────────────────────────────────────────────────────
+const LR = 0.09;
+const _v  = new THREE.Vector3();
+function lerp(a,b,t){ return a+(b-a)*t; }
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  const now = performance.now();
+
+  if (burstAnim) {
+    // Lerp each non-central node from origin to its settled position
+    const rawT = Math.min((now - burstStartTime) / BURST_DUR, 1);
+    for (let i=0;i<N;i++) {
+      if (i===pinnedIdx) continue;
+      const t    = Math.min(rawT * burstSpeedMul[i], 1);
+      const ease = 1 - Math.pow(1 - t, 2.8); // ease-out cubic-ish
+      positions[i].lerpVectors(_burstZero, burstTargetPos[i], ease);
+      velocities[i].set(0,0,0);
+    }
+    if (rawT >= 1) { burstAnim = false; simIter = MAX_ITER; } // hand off to alive physics
+  } else {
+    simStep(simIter < MAX_ITER ? 7 : 2);
+  }
+
+  if (camAnim) {
+    const t = Math.min((now-camAnim.t0)/camAnim.dur,1);
+    const e = easeOut3(t);
+    camera.position.lerpVectors(camAnim.cp0,camAnim.cp1,e);
+    controls.target.lerpVectors(camAnim.ct0,camAnim.ct1,e);
+    if (t>=1){ camAnim=null; if(pulseT<0) pulseT=now; }
+  }
+
+  ray.setFromCamera(mouse,camera);
+  const hits = ray.intersectObjects(nodeMeshes);
+  hoveredIdx = hits.length ? hits[0].object.userData.idx : -1;
+  renderer.domElement.style.cursor = hoveredIdx>=0 ? 'pointer' : 'grab';
+
+  for (let i=0;i<N;i++) {
+    nodeZcur[i] = lerp(nodeZcur[i], nodeZtgt[i], LR);
+    nodeOcur[i] = lerp(nodeOcur[i], nodeOtgt[i], LR);
+    nodeGcur[i] = lerp(nodeGcur[i], nodeGtgt[i], LR);
+
+    _v.set(positions[i].x, positions[i].y, positions[i].z+nodeZcur[i]);
+    nodeMeshes[i].position.copy(_v);
+    glowSprites[i].position.copy(_v);
+
+    coreMats[i].opacity = nodeOcur[i];
+    glowMats[i].opacity = glowBaseOpa[i] * nodeGcur[i];
+
+    // hover/selected scale
+    let ts = 1;
+    if (i===selectedIdx) ts=1.6;
+    else if (i===hoveredIdx) ts=1.35;
+    nodeMeshes[i].scale.setScalar(lerp(nodeMeshes[i].scale.x, ts, 0.14));
+    glowSprites[i].scale.setScalar(glowBaseScl[i] * nodeMeshes[i].scale.x);
+
+    // pulse on focus
+    if (i===pulseIdx && pulseT>0) {
+      const pt = (now-pulseT)/700;
+      if (pt<1) {
+        const ps = 1+1.8*Math.sin(Math.PI*pt);
+        nodeMeshes[i].scale.setScalar(ps);
+        glowSprites[i].scale.setScalar(glowBaseScl[i]*ps);
+      } else { pulseIdx=-1; }
+    }
+  }
+
+  for (let i=0;i<edgeLines.length;i++) {
+    edgeOcur[i] = lerp(edgeOcur[i], edgeOtgt[i], LR);
+    const {line,mat,iA,iB} = edgeLines[i];
+    mat.opacity = edgeOcur[i];
+    const pos = line.geometry.attributes.position;
+    const mA  = nodeMeshes[iA].position, mB = nodeMeshes[iB].position;
+    pos.setXYZ(0,mA.x,mA.y,mA.z);
+    pos.setXYZ(1,mB.x,mB.y,mB.z);
+    pos.needsUpdate = true;
+  }
+
+  renderer.render(scene,camera);
+}
+
+animate();
+
+// ── RESET BUTTON ────────────────────────────────────────────────────────────
+document.getElementById('resetBtn').addEventListener('click', () => {
+  closePanel();
+  closeLeftPanel();
+  camAnim = {
+    cp0: camera.position.clone(), cp1: OVERVIEW_POS.clone(),
+    ct0: controls.target.clone(), ct1: OVERVIEW_TGT.clone(),
+    t0: performance.now(), dur: 1200
+  };
+  if (activeTerritory) setFilter(activeTerritory);
+});
+
+// ── ZOOM BUTTONS ────────────────────────────────────────────────────────────
+function zoomBy(factor) {
+  const dir  = camera.position.clone().sub(controls.target);
+  const dist = Math.max(controls.minDistance, Math.min(controls.maxDistance, dir.length()*factor));
+  camera.position.copy(controls.target).addScaledVector(dir.normalize(), dist);
+}
+document.getElementById('zin') .addEventListener('click', () => zoomBy(0.8));
+document.getElementById('zout').addEventListener('click', () => zoomBy(1.25));
+
+// ── GESTURE CONTROL ─────────────────────────────────────────────────────────
+let gestureActive = false, gestureReady = false;
+let mpCamInst = null, handsInst = null;
+let prevPalmX = null, prevPalmY = null;
+let palmXS = null, palmYS = null;
+const GSMOOTH = 0.55;
+
+const gestureVideoEl = document.getElementById('gestureVideo');
+const gestureBtn     = document.getElementById('gestureBtn');
+
+function rotateCameraGesture(dAz, dPol) {
+  const off = camera.position.clone().sub(controls.target);
+  const sph = new THREE.Spherical().setFromVector3(off);
+  sph.theta -= dAz;
+  sph.phi = Math.max(0.05, Math.min(Math.PI-0.05, sph.phi+dPol));
+  off.setFromSpherical(sph);
+  camera.position.copy(controls.target).add(off);
+  controls.update();
+}
+
+function onHandResults(results) {
+  // First result = model loaded → switch to active glow
+  if (!gestureReady) {
+    gestureReady = true;
+    gestureBtn.classList.remove('loading');
+    gestureBtn.classList.add('active');
+  }
+  if (!gestureActive) return;
+  if (!results.multiHandLandmarks?.length) {
+    prevPalmX = prevPalmY = palmXS = palmYS = null;
+    return;
+  }
+  const lm   = results.multiHandLandmarks[0];
+  const palm = lm[9]; // middle finger base = palm centre
+
+  // Smooth palm position (mirrored X)
+  const rx = 1 - palm.x, ry = palm.y;
+  palmXS = palmXS===null ? rx : palmXS*GSMOOTH + rx*(1-GSMOOTH);
+  palmYS = palmYS===null ? ry : palmYS*GSMOOTH + ry*(1-GSMOOTH);
+
+  if (prevPalmX !== null) {
+    const dx = palmXS - prevPalmX;
+    const dy = palmYS - prevPalmY;
+    if (Math.abs(dx)>0.002 || Math.abs(dy)>0.002)
+      rotateCameraGesture(dx*3.5, dy*3.5);
+  }
+  prevPalmX = palmXS; prevPalmY = palmYS;
+}
+
+function startGesture() {
+  if (typeof Hands === 'undefined') {
+    alert('Hand tracking library not yet loaded — try again in a moment.'); return;
+  }
+  gestureReady = false;
+  gestureBtn.classList.remove('active');
+  gestureBtn.classList.add('loading');
+
+  handsInst = new Hands({
+    locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`
+  });
+  handsInst.setOptions({maxNumHands:1, modelComplexity:1,
+    minDetectionConfidence:0.7, minTrackingConfidence:0.5});
+  handsInst.onResults(onHandResults);
+
+  mpCamInst = new Camera(gestureVideoEl, {
+    onFrame: async () => { await handsInst.send({image: gestureVideoEl}); },
+    width: 320, height: 240
+  });
+  mpCamInst.start();
+}
+
+function stopGesture() {
+  if (mpCamInst) { mpCamInst.stop(); mpCamInst = null; }
+  if (handsInst) { handsInst.close(); handsInst = null; }
+  gestureReady = false;
+  prevPalmX = prevPalmY = palmXS = palmYS = null;
+}
+
+gestureBtn.addEventListener('click', () => {
+  gestureActive = !gestureActive;
+  if (gestureActive) {
+    startGesture();
+  } else {
+    stopGesture();
+    gestureBtn.classList.remove('loading','active');
+  }
+});
+
+window.addEventListener('resize',()=>{
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+/* ── INTRO SPLASH HANDLER ── */
+(function(){
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+
+  function dismiss() {
+    intro.style.transition = 'opacity 0.7s cubic-bezier(0.4,0,0.6,1)';
+    intro.style.animation = 'none';
+    intro.style.opacity = '0';
+    intro.style.pointerEvents = 'none';
+    setTimeout(() => intro.remove(), 750);
+  }
+
+  // Auto-remove when the CSS fade-out animation finishes (~4.8s total)
+  intro.addEventListener('animationend', () => intro.remove());
+
+  // Click anywhere on the intro to skip early
+  intro.addEventListener('click', dismiss);
+
+  // Press any key to skip
+  document.addEventListener('keydown', function onKey() {
+    dismiss();
+    document.removeEventListener('keydown', onKey);
+  }, { once: true });
+})();
+</script>
+</body>
+</html>
