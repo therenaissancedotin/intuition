@@ -6,16 +6,17 @@
 <title>Intuition — 57 Passages</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
+:root{--font-serif:var(--font-serif)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#120d06}
+html,body{width:100%;height:100%;overflow:hidden;background:#000000}
 canvas{display:block;position:fixed;top:0;left:0}
 #wordmark{
   position:fixed;top:2.5rem;left:50%;transform:translateX(-50%);
   text-align:center;z-index:20;pointer-events:none
 }
-.wm-t{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;font-weight:300;color:#c8a868;letter-spacing:0.01em}
+.wm-t{font-family:var(--font-serif);font-size:15px;font-style:italic;font-weight:300;color:#c8a868;letter-spacing:0.01em}
 .wm-s{font-family:'Geist Mono',monospace;font-size:7.5px;font-weight:300;letter-spacing:0.32em;text-transform:uppercase;color:#7a5e30;margin-top:0.3rem}
 #tmenu{
   position:fixed;left:2.5rem;top:50%;transform:translateY(-50%);
@@ -51,7 +52,7 @@ canvas{display:block;position:fixed;top:0;left:0}
 #leftPanel{
   position:fixed;top:0;left:0;
   width:clamp(280px,28vw,380px);height:100%;
-  background:#120d06;border-right:0.5px solid #2a1c08;
+  background:#000000;border-right:0.5px solid #2a1c08;
   transform:translateX(-100%);
   transition:transform 0.48s cubic-bezier(0.16,1,0.3,1);
   z-index:25;overflow-y:auto;
@@ -68,7 +69,7 @@ canvas{display:block;position:fixed;top:0;left:0}
 }
 #lpclose:hover{color:#dcc070}
 .lp-terr{
-  font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;font-style:italic;
+  font-family:var(--font-serif);font-size:32px;font-weight:300;font-style:italic;
   color:#c8a868;line-height:1.1;margin-bottom:2.5rem;
   border-bottom:0.5px solid #2a1c08;padding-bottom:1.25rem
 }
@@ -92,7 +93,7 @@ canvas{display:block;position:fixed;top:0;left:0}
   letter-spacing:0.14em;text-transform:uppercase;color:#6a4e24
 }
 .lp-snip{
-  font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:300;font-style:italic;
+  font-family:var(--font-serif);font-size:13px;font-weight:300;font-style:italic;
   color:#c09050;line-height:1.45
 }
 #sinput.err{border-color:#888;animation:shake 0.3s ease}
@@ -100,7 +101,7 @@ canvas{display:block;position:fixed;top:0;left:0}
 #panel{
   position:fixed;top:0;right:0;
   width:clamp(340px, 40vw, 680px);height:100%;
-  background:#120d06;border-left:0.5px solid #2a1c08;
+  background:#000000;border-left:0.5px solid #2a1c08;
   transform:translateX(100%);
   transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);
   z-index:30;overflow-y:auto;
@@ -120,14 +121,14 @@ canvas{display:block;position:fixed;top:0;left:0}
 .p-author{font-family:'Geist Mono',monospace;font-size:8px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:#6a4e24;margin-bottom:0.35rem;line-height:1.8}
 .p-terr{display:inline-block;font-family:'Geist Mono',monospace;font-size:7px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;padding:2px 8px;border:0.5px solid #3a2810;color:#6a4e24;margin-bottom:2rem}
 .p-quote{
-  font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;font-style:italic;
+  font-family:var(--font-serif);font-size:17px;font-weight:300;font-style:italic;
   line-height:1.75;color:#e8d080;
-  padding:1.5rem 1.5rem;border-left:1px solid #7a5220;background:#1c1206;
+  padding:1.5rem 1.5rem;border-left:1px solid #7a5220;background:#0a0a0a;
   margin-bottom:1.75rem
 }
-.p-notes{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;line-height:1.9;color:#b89050;margin-bottom:1.75rem}
+.p-notes{font-family:var(--font-serif);font-size:15px;font-weight:400;line-height:1.9;color:#b89050;margin-bottom:1.75rem}
 .p-q{
-  font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;font-style:italic;
+  font-family:var(--font-serif);font-size:16px;font-weight:400;font-style:italic;
   line-height:1.55;color:#dcc070;
   padding:0.75rem 0 0.75rem 1.25rem;
   border-left:1.5px solid #7a5220;
@@ -198,6 +199,36 @@ canvas{display:block;position:fixed;top:0;left:0}
   #resetBtn .rb-icon{width:30px;height:30px}
   #resetBtn .rb-icon svg{width:13px;height:13px}
 }
+
+/* ── MUSIC BUTTON ── */
+#musicBtn{
+  position:fixed;bottom:7.2rem;right:2.5rem;
+  z-index:20;width:32px;height:32px;
+  border:0.5px solid #2e1e0a;background:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.2s,background 0.2s
+}
+#musicBtn svg{width:14px;height:14px;stroke:#5a4020;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.2s}
+#musicBtn:hover{border-color:#7a5220;background:rgba(232,200,112,0.05)}
+#musicBtn:hover svg{stroke:#dcc070}
+#musicBtn .icon-off{display:none}
+#musicBtn.muted .icon-on{display:none}
+#musicBtn.muted .icon-off{display:flex;align-items:center;justify-content:center}
+#musicBtn.muted{border-color:#2a1c08}
+#musicBtn.muted svg{stroke:#3a2810}
+#nowPlaying{
+  position:fixed;bottom:7.8rem;right:4.9rem;
+  z-index:20;font-family:'Geist Mono',monospace;font-size:7px;font-weight:300;
+  letter-spacing:0.22em;text-transform:uppercase;color:#6a4e24;
+  opacity:0;transition:opacity 0.8s ease;white-space:nowrap;pointer-events:none;
+  text-align:right;
+}
+#nowPlaying.show{opacity:1}
+body.light #musicBtn{border-color:#c8a878}
+body.light #musicBtn svg{stroke:#b09070}
+body.light #musicBtn:hover{border-color:#6a4018;background:rgba(58,30,8,0.05)}
+body.light #musicBtn:hover svg{stroke:#3a1e08}
+body.light #nowPlaying{color:#9a7050}
 #aboutBtn{
   display:flex;align-items:center;gap:0.5rem;
   background:none;border:none;cursor:pointer;padding:0;
@@ -225,7 +256,7 @@ canvas{display:block;position:fixed;top:0;left:0}
 /* ── ABOUT PANEL ── */
 #aboutPanel{
   position:fixed;inset:0;z-index:40;
-  background:#120d06;
+  background:#000000;
   display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;
   transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1);
@@ -242,7 +273,7 @@ canvas{display:block;position:fixed;top:0;left:0}
 #aboutClose:hover{color:#dcc070}
 #aboutContent{max-width:620px;width:100%}
 .ab-heading{
-  font-family:'Cormorant Garamond',serif;
+  font-family:var(--font-serif);
   font-size:clamp(44px,6vw,74px);font-weight:300;font-style:italic;
   color:#c8a868;letter-spacing:0.02em;line-height:1;
   margin-bottom:1.1rem;
@@ -251,7 +282,7 @@ canvas{display:block;position:fixed;top:0;left:0}
 .ab-rule{width:44px;height:0.5px;background:#6a4a18;margin:0 auto 3rem}
 .ab-body{display:flex;flex-direction:column;gap:2rem;margin-bottom:4rem;text-align:center}
 .ab-body p{
-  font-family:'Cormorant Garamond',serif;
+  font-family:var(--font-serif);
   font-size:17px;font-weight:300;line-height:2;color:#b89050;
 }
 #aboutContent{text-align:center}
@@ -312,6 +343,25 @@ body.light #aboutBtn:hover .ab-label{color:#3a1e08}
 .tt-opt.tt-active{color:#c8a868}
 .tt-sep{color:#2a1c08;pointer-events:none}
 
+/* ── FONT SWITCHER ── */
+#fontToggle{
+  position:fixed;top:8.4rem;left:50%;transform:translateX(-50%);
+  z-index:25;display:flex;align-items:center;gap:0.55rem;
+  font-family:'Geist Mono',monospace;font-size:7px;font-weight:300;
+  letter-spacing:0.28em;text-transform:uppercase;
+}
+.ft-opt{
+  background:none;border:none;padding:0;cursor:pointer;
+  font-family:inherit;font-size:inherit;font-weight:inherit;
+  letter-spacing:inherit;text-transform:inherit;
+  color:#3a2810;transition:color 0.3s;
+}
+.ft-opt.ft-active{color:#c8a868}
+.ft-sep{color:#2a1c08;pointer-events:none}
+body.light .ft-opt{color:#c8b090}
+body.light .ft-opt.ft-active{color:#4a3418}
+body.light .ft-sep{color:#c8b090}
+
 /* ── LIGHT THEME OVERRIDES ── */
 body.light{background:#f4edd8}
 body.light .wm-t{color:#4a3418}
@@ -364,20 +414,19 @@ body.light .tt-sep{color:#c8b090}
 /* ── INTRO SPLASH ── */
 #intro{
   position:fixed;inset:0;z-index:300;
-  background:#f4edd8;
+  background:#000000;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   cursor:default;
-  /* no auto-fade — double-click on title triggers it */
 }
 @keyframes introFadeOut{
   from{opacity:1;pointer-events:all}
   to{opacity:0;pointer-events:none}
 }
 #intro-title{
-  font-family:'Cormorant Garamond',serif;
+  font-family:var(--font-serif);
   font-size:clamp(52px,8vw,96px);
   font-weight:300;font-style:italic;
-  color:#2a1000;letter-spacing:0.02em;line-height:1;
+  color:#c8a868;letter-spacing:0.02em;line-height:1;
   opacity:0;
   animation:introSlideIn 3.0s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
   cursor:pointer;user-select:none;
@@ -386,7 +435,7 @@ body.light .tt-sep{color:#c8b090}
 #intro-title:hover{opacity:0.75}
 #intro-rule{
   width:clamp(36px,4vw,52px);height:0.5px;
-  background:#c0a060;
+  background:#5a4020;
   margin:1.4rem 0 1.2rem;
   opacity:0;
   animation:introSlideIn 2.0s ease 2.4s forwards;
@@ -395,7 +444,7 @@ body.light .tt-sep{color:#c8b090}
   font-family:'Geist Mono',monospace;
   font-size:clamp(8.5px,1vw,12px);
   font-weight:300;letter-spacing:0.46em;
-  text-transform:uppercase;color:#6a4c28;
+  text-transform:uppercase;color:#7a5e30;
   opacity:0;
   animation:introSlideIn 2.4s cubic-bezier(0.16,1,0.3,1) 2.4s forwards;
 }
@@ -403,7 +452,7 @@ body.light .tt-sep{color:#c8b090}
   font-family:'Geist Mono',monospace;
   font-size:clamp(7px,0.7vw,9px);
   font-weight:300;letter-spacing:0.38em;
-  text-transform:uppercase;color:#9a7050;
+  text-transform:uppercase;color:#5a4020;
   margin-top:0.6rem;
   opacity:0;
   animation:introSlideIn 2.4s cubic-bezier(0.16,1,0.3,1) 3.2s forwards;
@@ -413,7 +462,7 @@ body.light .tt-sep{color:#c8b090}
   font-family:'Geist Mono',monospace;
   font-size:7px;font-weight:300;
   letter-spacing:0.3em;text-transform:uppercase;
-  color:#c0a060;
+  color:#5a4020;
   opacity:0;
   animation:introSlideIn 1.6s ease 5.2s forwards;
 }
@@ -424,6 +473,13 @@ body.light .tt-sep{color:#c8b090}
 </style>
 </head>
 <body>
+<!-- ── AUDIO TRACKS ── -->
+<audio id="audio-intro"     src="intro_beethoven7.mp3"     loop preload="auto"></audio>
+<audio id="audio-formation" src="formation_gymnopedie.mp3" loop preload="auto"></audio>
+<audio id="audio-process"   src="process_bach_cello.mp3"   loop preload="auto"></audio>
+<audio id="audio-ritual"    src="ritual_spiegel.mp3"       loop preload="auto"></audio>
+<audio id="audio-legacy"    src="legacy_moonlight.mp3"     loop preload="auto"></audio>
+
 <!-- ── INTRO SPLASH ── -->
 <div id="intro">
   <div id="intro-title">Intuition</div>
@@ -441,6 +497,13 @@ body.light .tt-sep{color:#c8b090}
   <button class="tt-opt tt-active" data-theme="dark">Dark</button>
   <span class="tt-sep">·</span>
   <button class="tt-opt" data-theme="light">Light</button>
+</div>
+<div id="fontToggle">
+  <button class="ft-opt ft-active" data-font="'Cormorant Garamond',serif">Cormorant</button>
+  <span class="ft-sep">·</span>
+  <button class="ft-opt" data-font="'Playfair Display',serif">Playfair</button>
+  <span class="ft-sep">·</span>
+  <button class="ft-opt" data-font="'EB Garamond',serif">EB Garamond</button>
 </div>
 <nav id="tmenu">
   <button class="tb" data-t="Formation">Formation</button>
@@ -480,6 +543,11 @@ body.light .tt-sep{color:#c8b090}
   <button class="zb" id="zin">+</button>
   <button class="zb" id="zout">−</button>
 </div>
+<div id="nowPlaying"></div>
+<button id="musicBtn" title="Toggle music">
+  <svg class="icon-on" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <svg class="icon-off" viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v9l12-2V5"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</button>
 <!-- ── ABOUT PANEL ── -->
 <div id="aboutPanel">
   <button id="aboutClose">Close</button>
@@ -519,6 +587,175 @@ body.light .tt-sep{color:#c8b090}
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ── AUDIO ENGINE ─────────────────────────────────────────────────────────────
+const TRACKS = {
+  intro:     document.getElementById('audio-intro'),
+  Formation: document.getElementById('audio-formation'),
+  Process:   document.getElementById('audio-process'),
+  Ritual:    document.getElementById('audio-ritual'),
+  Legacy:    document.getElementById('audio-legacy'),
+};
+const TRACK_LABELS = {
+  intro:     'Symphony No. 7, ii · Beethoven',
+  Formation: 'Gymnopédie No. 1 · Satie',
+  Process:   'Cello Suite No. 1 · Bach',
+  Ritual:    'Spiegel im Spiegel · Pärt',
+  Legacy:    'Moonlight Sonata · Beethoven',
+};
+let currentTrack = null;
+let isMuted      = false;
+const TARGET_VOL = 0.52;
+const FADE_MS    = 280;   // near-instant start
+
+// Jump past silent intros / slow build-ups — land straight on the good part
+const TRACK_SKIP = {
+  intro:     0.0,   // Beethoven 7th — play from the very first note
+  Formation: 9.0,   // Gymnopédie orchestral — skip past the quiet intro, land on melody
+  Process:   1.0,   // Bach Cello Suite — starts fast, tiny trim only
+  Ritual:    16.0,  // Spiegel im Spiegel — skip to where the cello has entered
+  Legacy:    2.5,   // Moonlight Sonata — skip past the first couple of bars
+};
+
+function haptic(pattern) {
+  if (navigator.vibrate) navigator.vibrate(pattern);
+}
+
+function _fade(audio, from, to, ms, onDone) {
+  const steps = 30, interval = ms / steps;
+  const delta = (to - from) / steps;
+  let step = 0;
+  audio.volume = Math.max(0, Math.min(1, from));
+  const tid = setInterval(() => {
+    step++;
+    audio.volume = Math.max(0, Math.min(1, from + delta * step));
+    if (step >= steps) {
+      clearInterval(tid);
+      audio.volume = Math.max(0, Math.min(1, to));
+      if (onDone) onDone();
+    }
+  }, interval);
+}
+
+let _nowTimer = null;
+function showNowPlaying(label) {
+  const el = document.getElementById('nowPlaying');
+  if (!el || !label) return;
+  el.textContent = label;
+  el.classList.add('show');
+  clearTimeout(_nowTimer);
+  _nowTimer = setTimeout(() => el.classList.remove('show'), 3800);
+}
+
+function playTrack(name) {
+  const next = TRACKS[name];
+  if (!next) return;
+  if (next === currentTrack && !next.paused) return;
+
+  // Fade out current track
+  const prev = currentTrack;
+  if (prev && !prev.paused) {
+    const snapshot = prev.volume;
+    _fade(prev, snapshot, 0, FADE_MS * 0.65, () => { prev.pause(); });
+  }
+
+  // Fade in next track — jump to the musical start to avoid silence
+  currentTrack = next;
+  if (!isMuted) {
+    next.volume = 0;
+    next.currentTime = TRACK_SKIP[name] ?? 0;
+    const p = next.play();
+    if (p && p.catch) p.catch(e => console.warn('[audio]', e));
+    _fade(next, 0, TARGET_VOL, FADE_MS);
+  }
+  showNowPlaying(TRACK_LABELS[name]);
+}
+
+// ── PIANO KEY SYNTHESIZER ────────────────────────────────────────────────────
+// Each territory maps to a different octave; each passage within it gets its
+// own pentatonic step — so every dot on the graph is a unique piano key.
+
+let _audioCtx = null;
+function getAudioCtx() {
+  if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (_audioCtx.state === 'suspended') _audioCtx.resume();
+  return _audioCtx;
+}
+
+// Pentatonic major intervals (semitones). Wraps after 15 steps.
+const _PENTA = [0,2,4,7,9,12,14,16,19,21,24,26,28,31,33];
+
+// MIDI base note per territory (C2=36, C3=48, C4=60, C5=72, C6=84)
+const _TBASE = { Formation: 48, Process: 57, Ritual: 65, Legacy: 72 };
+
+// Passage-id → MIDI note map — populated lazily on first tone call
+// (PASSAGES array is defined further down; can't reference it here)
+const _passageNote = {};
+function _buildNoteMap() {
+  if (Object.keys(_passageNote).length) return; // already built
+  const _tCount = {};
+  PASSAGES.forEach(p => {
+    const base = _TBASE[p.territory] ?? 60;
+    const n    = (_tCount[p.territory] = (_tCount[p.territory] ?? 0));
+    _passageNote[p.id] = base + _PENTA[n % _PENTA.length];
+    _tCount[p.territory]++;
+  });
+}
+
+function _midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+function playClickTone(passageId) {
+  if (isMuted) return;
+  _buildNoteMap();
+  try {
+    const ctx  = getAudioCtx();
+    const freq = _midiFreq(_passageNote[passageId] ?? 60);
+    const now  = ctx.currentTime;
+
+    const master = ctx.createGain();
+    // Piano envelope: near-instant attack, natural decay ~2s
+    master.gain.setValueAtTime(0.0, now);
+    master.gain.linearRampToValueAtTime(0.55, now + 0.005); // hammer-strike attack
+    master.gain.exponentialRampToValueAtTime(0.18, now + 0.12);
+    master.gain.exponentialRampToValueAtTime(0.001, now + 2.2); // sustain + decay
+    master.connect(ctx.destination);
+
+    // Harmonic stack: fundamental, octave, 5th, 2nd octave → piano timbre
+    [
+      { mult: 1.000, type: 'triangle', amp: 0.60, detune: -2  },
+      { mult: 2.000, type: 'sine',     amp: 0.25, detune:  3  },
+      { mult: 3.000, type: 'sine',     amp: 0.10, detune:  0  },
+      { mult: 4.000, type: 'sine',     amp: 0.05, detune:  1  },
+    ].forEach(({ mult, type, amp, detune }) => {
+      const osc = ctx.createOscillator();
+      const g   = ctx.createGain();
+      osc.type            = type;
+      osc.frequency.value = freq * mult;
+      osc.detune.value    = detune;
+      g.gain.value        = amp;
+      osc.connect(g);
+      g.connect(master);
+      osc.start(now);
+      osc.stop(now + 2.3);
+    });
+  } catch(e) {}
+}
+
+document.getElementById('musicBtn').addEventListener('click', () => {
+  isMuted = !isMuted;
+  document.getElementById('musicBtn').classList.toggle('muted', isMuted);
+  haptic([15]);
+  if (isMuted) {
+    Object.values(TRACKS).forEach(a => {
+      if (!a.paused) _fade(a, a.volume, 0, 700, () => a.pause());
+    });
+  } else if (currentTrack) {
+    currentTrack.volume = 0;
+    const p = currentTrack.play();
+    if (p && p.catch) p.catch(e => console.warn('[audio]', e));
+    _fade(currentTrack, 0, TARGET_VOL, 700);
+  }
+});
 
 const PASSAGES = [
 {id:1,author:`Donald Miller`,source:`Blue Like Jazz`,quote:`I never liked jazz music because jazz music doesn't resolve. But I was outside the Bagdad Theater in Portland one night when I saw a man playing the saxophone. I stood there for fifteen minutes, and he never opened his eyes.\n\nAfter that I liked jazz music.\n\nSometimes you have to watch somebody love something before you can love it yourself. It is as if they are showing you the way.\n\nI used to not like God because God didn't resolve. But that was before any of this happened.`,territory:`Formation`,notes:`this is the opening passage for the evening. its short, completely human, non-design, and it answers its own question before anyone has to say a word. the reason i love it is because it gets at something true about how taste actually forms. not through education or intention. through witnessing someone else's devotion. you borrow their belief before you build your own. think about how many things we love because of a person and not because of the thing itself. a song a teacher played. a film a friend forced you to sit through. a building your father pointed at. the thing came in through a person. the question underneath this is about who those people were.`,question:`what did you have to watch someone else love before you could love it yourself?`,connects:[47,9]},
@@ -604,7 +841,7 @@ const SHELL_K  = 0.014; // shell spring constant
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
-renderer.setClearColor(0x120d06,1);
+renderer.setClearColor(0x000000,1);
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -796,6 +1033,7 @@ function setFilter(t) {
     document.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
     nodeZtgt.fill(0); nodeOtgt.fill(1); nodeGtgt.fill(1);
     edgeOtgt.fill(0.55);
+    playTrack('intro');
   } else {
     activeTerritory = t;
     document.querySelectorAll('.tb').forEach(b => b.classList.toggle('active', b.dataset.t===t));
@@ -809,6 +1047,7 @@ function setFilter(t) {
       else if(aIn||bIn)edgeOtgt[i]=0.18;
       else             edgeOtgt[i]=0.01;
     });
+    playTrack(t);
   }
 }
 // ── LEFT PANEL ───────────────────────────────────────────────────────────────
@@ -831,6 +1070,7 @@ function openLeftPanel(t) {
   lpbody.querySelectorAll('.lp-item').forEach(btn => {
     btn.addEventListener('click', () => {
       const idx = parseInt(btn.dataset.idx);
+      haptic([12]); playClickTone(PASSAGES[idx].id);
       focusNode(idx); openPanel(idx);
     });
   });
@@ -845,10 +1085,12 @@ document.querySelectorAll('.tb').forEach(btn => {
   let timer = null;
   btn.addEventListener('click', () => {
     clearTimeout(timer);
+    haptic([25, 10, 25]);
     timer = setTimeout(() => setFilter(btn.dataset.t), 220);
   });
   btn.addEventListener('dblclick', () => {
     clearTimeout(timer);
+    haptic([25, 10, 25]);
     setFilter(btn.dataset.t);
     openLeftPanel(btn.dataset.t);
   });
@@ -876,6 +1118,7 @@ _uiIds.forEach(id => {
 });
 
 function openPanel(idx) {
+  haptic([18, 8, 35]);
   selectedIdx = idx;
   velocities[idx].set(0,0,0);
   const p = PASSAGES[idx];
@@ -896,7 +1139,7 @@ function openPanel(idx) {
   pbody.querySelectorAll('.ctag').forEach(tag => {
     tag.addEventListener('click',()=>{
       const i2 = idToIdx[parseInt(tag.dataset.id)];
-      if (i2!==undefined) { openPanel(i2); focusNode(i2); }
+      if (i2!==undefined) { haptic([12]); playClickTone(PASSAGES[i2].id); openPanel(i2); focusNode(i2); }
     });
   });
   panel.classList.add('open');
@@ -1025,10 +1268,15 @@ renderer.domElement.addEventListener('click', e => {
   const hits=ray.intersectObjects(nodeMeshes);
   if (!graphRevealed) {
     // Only the central node is clickable pre-burst
-    if (hits.length && hits[0].object.userData.idx===pinnedIdx) doBurst();
+    if (hits.length && hits[0].object.userData.idx===pinnedIdx) {
+      haptic([40, 20, 70]);
+      playClickTone(57);
+      playTrack('intro'); // Beethoven 7th explodes as the graph bursts
+      doBurst();
+    }
     return;
   }
-  if (hits.length){ const idx=hits[0].object.userData.idx; openPanel(idx); focusNode(idx); }
+  if (hits.length){ haptic([15]); const idx=hits[0].object.userData.idx; playClickTone(PASSAGES[idx].id); openPanel(idx); focusNode(idx); }
   else closePanel();
 });
 
@@ -1258,7 +1506,7 @@ function applyTheme(theme) {
   document.body.classList.toggle('light', !dark);
 
   // Three.js renderer background
-  renderer.setClearColor(dark ? 0x120d06 : 0xf4edd8, 1);
+  renderer.setClearColor(dark ? 0x000000 : 0xf4edd8, 1);
 
   // Node colours
   coreMats.forEach((mat, i) => {
@@ -1282,6 +1530,15 @@ document.querySelectorAll('.tt-opt').forEach(btn =>
   btn.addEventListener('click', () => applyTheme(btn.dataset.theme))
 );
 
+// ── FONT SWITCHER ─────────────────────────────────────────────────────────────
+document.querySelectorAll('.ft-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.documentElement.style.setProperty('--font-serif', btn.dataset.font);
+    document.querySelectorAll('.ft-opt').forEach(b => b.classList.remove('ft-active'));
+    btn.classList.add('ft-active');
+  });
+});
+
 /* ── INTRO SPLASH HANDLER ── */
 (function(){
   const intro = document.getElementById('intro');
@@ -1289,6 +1546,8 @@ document.querySelectorAll('.tt-opt').forEach(btn =>
   if (!intro || !title) return;
 
   title.addEventListener('click', function() {
+    haptic([30, 15, 60]);
+    playTrack('intro'); // Beethoven 7th — starts the moment they click Intuition
     // Fade out the intro — central node is waiting underneath
     intro.style.transition = 'opacity 1.4s cubic-bezier(0.4,0,0.6,1)';
     intro.style.opacity = '0';
