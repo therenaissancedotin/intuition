@@ -200,6 +200,18 @@ canvas{display:block;position:fixed;top:0;left:0}
   #resetBtn .rb-icon svg{width:13px;height:13px}
 }
 
+/* ── FULLSCREEN BUTTON ── */
+#fsBtn{
+  position:absolute;top:2.2rem;right:2.2rem;
+  z-index:310;width:34px;height:34px;border-radius:50%;
+  border:1px solid #3a2810;background:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s,border-color 0.2s
+}
+#fsBtn svg{width:14px;height:14px;stroke:#907848;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.2s}
+#fsBtn:hover{border-color:#c8a868;background:rgba(200,168,104,0.08)}
+#fsBtn:hover svg{stroke:#c8a868}
+
 /* ── MUSIC BUTTON ── */
 #musicBtn{
   position:fixed;bottom:7.2rem;right:2.5rem;
@@ -482,6 +494,12 @@ body.light .tt-sep{color:#c8b090}
 
 <!-- ── INTRO SPLASH ── -->
 <div id="intro">
+  <button id="fsBtn" title="Fullscreen">
+    <svg id="fsIcon" viewBox="0 0 24 24">
+      <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+      <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+  </button>
   <div id="intro-title">Intuition</div>
   <div id="intro-rule"></div>
   <div id="intro-sub">The Design Edit</div>
@@ -1537,6 +1555,23 @@ document.querySelectorAll('.ft-opt').forEach(btn => {
     document.querySelectorAll('.ft-opt').forEach(b => b.classList.remove('ft-active'));
     btn.classList.add('ft-active');
   });
+});
+
+/* ── FULLSCREEN ── */
+const fsBtn  = document.getElementById('fsBtn');
+const fsIcon = document.getElementById('fsIcon');
+const FS_EXPAND   = `<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>`;
+const FS_COMPRESS = `<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="21" y1="3" x2="14" y2="10"/>`;
+
+fsBtn.addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+});
+document.addEventListener('fullscreenchange', () => {
+  fsIcon.innerHTML = document.fullscreenElement ? FS_COMPRESS : FS_EXPAND;
 });
 
 /* ── INTRO SPLASH HANDLER ── */
